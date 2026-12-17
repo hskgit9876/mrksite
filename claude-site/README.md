@@ -21,6 +21,11 @@ Live preview (no sign-in needed): https://hskgit9876.github.io/mrksite/claude-si
 
 ## Changes from Concept A
 
+**Dec 17, 2026, afternoon: clearer prices (from Matt's customer walk-through)**
+- Every price now carries its own saving: "Buy 1 $9.95 · You save $0.05" and "In a 3+ item order $8.96 each · You save $1.04". No more working out which price a saving belongs to.
+- The Big Guys rows sit under "Savings vs the lowest Big Guys price, same pack", cheapest first, with a "lowest" tag on the store the savings are figured from. Amazon stays listed with its own price.
+- Items that only win in a 3+ order say so on the Buy 1 line ("Walmart is $0.47 lower on its own") and show their 3+ saving in the yellow box.
+
 **Dec 17, 2026**
 - Savings bars say "vs the Big Guys" when Amazon and Walmart have the same price (e.g. Coppertone Sport Face, both $10.48).
 - Product pages for items that only win in a 3+ order add the store's line: "On its own, this item isn't cheaper than Walmart today. Add 2 more items and it drops to $8.01."

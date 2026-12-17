@@ -64,17 +64,14 @@ $('footer').innerHTML = `<div class="wrap">
   <small class="legal">Amazon and Walmart are trademarks of their respective owners. The Markdown is not affiliated with or endorsed by either of them.</small></div>`;
 
 // Compare single-item prices even when the cart reaches three items.
+// Big Guys rows: cheapest first, tagged "lowest", under one heading that says what the savings compare with.
 function comparison(item) {
   const lowest = best(item);
   if (!lowest) return '<p class="note">No matching price available.</p>';
-  const tie = item.checks.filter(check => check.price === lowest.price).length > 1;
-  const who = tie ? 'the Big Guys' : lowest.store;
-  const gap = lowest.price - item.price;
-  const message = gap > 0 ? `Save ${money(gap)} vs ${who}`
-    : gap < 0 ? `${tie ? 'The Big Guys are' : lowest.store + ' is'} ${money(-gap)} lower` : `Same price as ${who}`;
-  return `<div class="difference ${gap > 0 ? 'win' : ''}">${message}</div>
-    ${item.checks.map(check => `<div class="retailer">
-      <span>${check.store}<small>checked ${check.checked}</small></span>
+  const rows = [...item.checks].sort((x, y) => x.price - y.price);
+  return `<div class="vs-head">${rows.length > 1 ? 'Savings vs the lowest Big Guys price, same pack' : 'Savings vs ' + lowest.store + ', same pack'}</div>
+    ${rows.map(check => `<div class="retailer${check.price === lowest.price ? ' lowest' : ''}">
+      <span>${check.store}${check.price === lowest.price && rows.length > 1 ? ' <b class="tag">lowest</b>' : ''}<small>checked ${check.checked}</small></span>
       <span>${money(check.price)}</span></div>`).join('')}`;
 }
 // Product page line for items that only win in a 3+ order (the store's Nov 25 wording).
@@ -86,9 +83,20 @@ function basketNote(item) {
   return `<p class="note basket-note">On its own, this item isn't cheaper than ${who} today.
     Add 2 more items and it drops to ${money(trio(item))}.</p>`;
 }
+// Each price carries its own saving, so a shopper never has to work out which price a saving belongs to.
 function pricing(item) {
-  return `<div class="price">${money(item.price)}</div>
-    <div class="deal"><strong>${money(trio(item))}</strong> in a 3+ item order</div>`;
+  const lowest = best(item);
+  const t = trio(item);
+  const tie = lowest && item.checks.filter(check => check.price === lowest.price).length > 1;
+  const who = tie ? 'The Big Guys are' : lowest ? lowest.store + ' is' : '';
+  const one = lowest ? lowest.price - item.price : 0;
+  const three = lowest ? lowest.price - t : 0;
+  const oneLine = !lowest ? '' : one > 0 ? `<div class="tier-save win">You save ${money(one)}</div>`
+    : one < 0 ? `<div class="tier-save">${who} ${money(-one)} lower on its own</div>` : '<div class="tier-save">Same as the lowest Big Guys price</div>';
+  return `<div class="tier"><span class="tier-label">Buy 1</span><span class="price">${money(item.price)}</span></div>${oneLine}
+    <div class="deal"><span class="tier-label">In a 3+ item order</span>
+      <span class="deal-row"><strong>${money(t)}</strong> <span>each</span></span>
+      ${lowest && three > 0 ? `<span class="deal-save">You save ${money(three)}</span>` : ''}</div>`;
 }
 function card(item) {
   return `<article class="card">
