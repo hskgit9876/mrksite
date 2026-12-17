@@ -1,0 +1,241 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("dm-sans.woff2") format("woff2");
+  font-weight: 400 1000;
+  font-display: swap;
+}
+:root {
+  --ink: #092d1d;
+  --green: #004326;
+  --mint: #e3f7ec;
+  --yellow: #ffdc00;
+  --line: #d3e0d8;
+  --muted: #486354;
+  --gap: clamp(12px, 1.4vw, 22px);
+}
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); font: 16px/1.4 "DM Sans", sans-serif }
+button, input, select { color: inherit; font: inherit }
+button, select, .button { min-height: 44px; cursor: pointer }
+button { background: transparent; border: 0; padding: 0 }
+button, .button, .round { transition: background-color .16s, transform .18s }
+button:hover, .button:hover { transform: translateY(-2px) }
+a { color: inherit; text-decoration: none }
+a:hover:not(.button,.logo) { text-decoration: underline; text-underline-offset: 4px }
+:focus-visible { outline: 3px solid #1763a4; outline-offset: 2px }
+img { display: block; width: 100%; object-fit: contain }
+svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
+h1,h2,h3,p { margin: 0 }
+h1,h2 { font-weight: 840; letter-spacing: -.022em; line-height: 1.12 }
+h1 { font-size: clamp(32px, 3.2vw, 46px) }
+h2 { font-size: clamp(26px, 2.55vw, 37px) }
+.wrap { width: min(91%, 1312px); margin-inline: auto }
+.row, .bar, nav, .button, .tracker, .retailer, .tools, footer .wrap {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--gap);
+}
+.button { justify-content: center; padding: 12px 25px; border-radius: 40px; font-weight: 700; font-size: 18px }
+.yellow, .promo { background: var(--yellow); color: var(--ink) }
+.green, .add { background: var(--green); color: white }
+header { border-bottom: 1px solid var(--line) }
+.promo { padding: 9px; text-align: center; font-weight: 760; font-size: 17px }
+.promo span { margin: 0 14px }
+.bar { padding-block: 16px; gap: 3vw }
+.logo { font-size: clamp(25px,2.8vw,40px); font-weight: 960; letter-spacing: -.045em; position: relative; line-height: 1.1; white-space: nowrap }
+.logo::after { content: ""; position: absolute; right: 0; bottom: -8px; width: 48%; height: 9px; border-radius: 100%; border-top: 7px solid var(--yellow); transform: rotate(-2deg); z-index: -1 }
+form { display: flex; align-items: center; flex: 1; border: 1px solid #809588; border-radius: 40px; padding: 0 15px 0 6px; max-width: 650px }
+form button,.bag,.quick,.add,.close,.stepper button { width: 44px; height: 44px; display: grid; place-items: center; flex: none }
+input { background: none; border: none; width: 100%; min-width: 0; height: 44px; font-size: 17px }
+input::placeholder { color: var(--muted) }
+.bag { position: relative }
+.bag svg { width: 30px; height: 30px }
+#count { position: absolute; right: -4px; top: 0; border-radius: 50%; background: var(--yellow); font-size: 13px; font-weight: 750; min-width: 21px; line-height: 21px }
+nav { border-top: 1px solid var(--line); white-space: nowrap; overflow-x: auto; scrollbar-width: none }
+nav a, .how, .method, .row a, footer a, .crumbs a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 670 }
+nav a { min-height: 51px; font-size: clamp(14px,1.2vw,17px) }
+/* Reuse the team's Concept A board as a sprite, keeping all headings as live text. */
+.banner { background: #003f24; color: white; overflow: hidden }
+.scene { max-width: 1440px; aspect-ratio: 1164/378; margin: auto; display: flex; align-items: center; position: relative; background: radial-gradient(ellipse at 32% 120%,#17603c,transparent 48%) }
+.art, .round { background-image: url(images/board.png) }
+.art {
+  position: absolute; right: 0; bottom: 0; width: 53.265%; aspect-ratio: 620/378;
+  background-position: 60.0437% 25.8514%; background-size: 247.74194% auto;
+  clip-path: polygon(0 0,100% 0,100% 100%,0 100%,0 70%,18% 70%,15% 33%,5% 33%,5% 15%,0 15%);
+  mask-image: linear-gradient(90deg,transparent,black 5%,black 95%,transparent),
+    radial-gradient(ellipse 15% 18% at 15% 24%,black 44%,transparent 92%),
+    linear-gradient(80deg,transparent 20%,black 23%,black 94%,transparent 99%),
+    linear-gradient(0deg,black 14%,transparent 29%);
+  mask-composite: intersect,add,add;
+}
+.copy { z-index: 1; margin-left: 4.5% }
+.copy h1 { font-weight: 960; font-size: min(7.35vw,106px); letter-spacing: -.045em; line-height: .99 }
+em { color: var(--yellow); font-style: normal }
+.copy p { font-size: min(2.18vw,31px); font-weight: 610; margin: .36em 0 .75em }
+.copy .button { display: inline-flex; gap: 14px; font-size: min(1.95vw,28px); padding: .46em 1.65em; font-weight: 740 }
+.aisles { padding-block: 22px }
+.circles { display: flex; justify-content: space-between; gap: 12px; overflow: auto; scrollbar-width: none; padding-top: 14px }
+.circles a { flex: 1; text-align: center; font-size: clamp(14px,1.24vw,18px); font-weight: 710 }
+.round { width: min(11.5vw,165px); aspect-ratio: 1; border-radius: 50%; margin: 0 auto 10px; background-size: 1024% auto; background-position: var(--offset) 69.79% }
+.round:has(img) { background: #f1ddff; display: grid; place-items: center }
+.round img { width: 76%; aspect-ratio: 1; mix-blend-mode: multiply }
+.circles a:hover .round { transform: translateY(-3px) }
+.tracker, .dots { display: flex; align-items: center; justify-content: center }
+.tracker { padding: 12px 16px; border-radius: 14px; gap: 12px; font-size: 16px; font-weight: 690; background: var(--mint) }
+.dots { gap: 5px }
+.dots span { width: 27px; line-height: 23px; text-align: center; border-radius: 50%; border: 2px solid var(--green); font-size: 14px }
+.dots .filled { background: var(--green); color: white }
+.deals { margin-top: 24px }
+.grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--gap); margin-top: 16px }
+.card { border: 1px solid var(--line); border-radius: 18px; padding: 18px; position: relative; background: white }
+.picture img { height: 184px; margin: 8px 0 18px }
+.quick,.add,.close { border-radius: 50% }
+.quick,.close { position: absolute; right: 10px; top: 10px; background: white; border: 1px solid var(--line) }
+.quick:hover,.close:hover { background: var(--mint) }
+h3 { font-size: 17px; line-height: 1.32; font-weight: 620; min-height: 4em }
+.buy { position: relative; margin-top: 8px }
+.add { position: absolute; top: 0; right: 0 }
+.price,.deal strong,.retailer,.line strong,.total { font-variant-numeric: lining-nums tabular-nums; letter-spacing: 0 }
+.price { font-size: 29px; line-height: 44px; font-weight: 630 }
+.deal { display: flex; align-items: center; gap: 9px; padding: 9px 12px; margin-top: 10px; background: var(--yellow); border-radius: 10px; font-size: 14px; font-weight: 520 }
+.deal strong { font-size: 23px; font-weight: 710 }
+.difference,.note { margin: 11px 0; font-size: 14px; font-weight: 560; padding: 7px 0 }
+.win { background: var(--mint); border-radius: 9px; padding: 7px 10px }
+.retailer { border-top: 1px solid var(--line); padding: 10px 0 5px; align-items: start; font-size: 15px; font-weight: 550; gap: 4px }
+small,.note,.crumbs,#total { color: var(--muted) }
+small { display: block; font-size: 13px; font-weight: 450 }
+.crumbs { padding: 10px 0; font-size: 14px }
+.listing h1 { margin: 16px 0 }
+.tools { margin: 20px 0; flex-wrap: wrap }
+.filters { display: flex; gap: 8px; flex-wrap: wrap }
+.filters button, select { background: white; border: 1px solid #809588; border-radius: 30px; padding: 8px 16px; font-weight: 580 }
+.filters button[aria-pressed=true] { color: white; background: var(--green) }
+.detail,.about,.contents { display: grid; grid-template-columns: 1.1fr 1fr; gap: 6%; align-items: start }
+.studio { border-radius: 24px; background: #f3faf5; display: grid; place-items: center; height: clamp(480px,46vw,660px) }
+.studio img { width: 82%; height: 80%; max-height: 480px; mix-blend-mode: multiply }
+.description { padding: 12px 0 }
+.description > a:first-child { font-weight: 630; color: var(--muted) }
+.description h1,.description h2 { margin: 12px 0 18px }
+.description .price { font-size: 36px }
+.description .deal { font-size: 18px; padding: 12px 18px }
+.description strong { font-size: 28px }
+.description .difference,.description .retailer { font-size: 18px; padding-block: 12px }
+.description .button { width: 100%; margin: 10px 0 }
+.method { text-decoration: underline; text-underline-offset: 4px; font-size: 15px }
+.about { grid-template-columns: 1.6fr 1fr; margin: 16px auto; max-width: 1120px }
+.about p { line-height: 1.6; font-size: 18px; margin: 12px 0 22px }
+.about h2, aside h2 { font-size: 24px; margin-bottom: 12px }
+.about .button { display: inline-flex }
+aside { background: #f3faf5; border-radius: 22px; padding: 26px }
+.basket { margin-top: 32px }
+.basket .tracker { margin: 20px 0 }
+.contents { grid-template-columns: 1.45fr 1fr }
+.line { display: grid; grid-template-columns: 96px 1fr auto; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-weight: 610 }
+.line img { height: 94px }
+.stepper { display: inline-flex; align-items: center; border-radius: 30px; border: 1px solid var(--line); gap: 6px; margin-top: 8px }
+.stepper button { font-size: 21px }
+aside p { display: flex; justify-content: space-between; margin: 16px 0; gap: 8px }
+.total { border-top: 1px solid var(--line); padding-top: 16px; font-size: 20px; font-weight: 680 }
+aside .button { margin-top: 12px }
+body:has(dialog[open]) { overflow: hidden }
+dialog { color: inherit; border: 0; max-height: 95dvh; border-radius: 22px; padding: 36px; width: min(920px,95vw); overscroll-behavior: contain }
+dialog::backdrop { background: rgba(0,25,14,.54) }
+.popup .studio { height: 500px }
+.popup h2 { font-size: 28px }
+.popup .description { padding-top: 22px }
+.drawer { margin: 0 0 0 auto; width: min(520px,100%); max-width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; padding: 24px }
+.drawer .basket { margin: 0 }
+.drawer .contents { display: block }
+.drawer .line { grid-template-columns: 68px 1fr auto; font-size: 15px }
+.drawer aside { margin-top: 18px; padding: 18px }
+footer { margin-top: 60px; border-top: 1px solid var(--line); padding: 34px 0 }
+footer .wrap { flex-wrap: wrap }
+footer .logo { font-size: 24px }
+@media (max-width: 1050px) {
+  .grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .card { padding: 14px }
+  .how { font-size: 14px }
+  .contents,.about { gap: 24px }
+}
+@media (max-width: 760px) {
+  .wrap { width: 92% }
+  .promo { font-size: clamp(11px,3vw,14px); padding: 8px 2px }
+  .promo span { margin: 0 3px }
+  .bar { flex-wrap: wrap; gap: 4px; padding: 4px 0 9px }
+  .logo { font-size: 25px }
+  form { order: 3; flex: 0 0 100%; max-width: none }
+  input { font-size: 16px }
+  .how { display: none }
+  nav { gap: 22px }
+  nav a { min-height: 44px; font-size: 13px }
+  .scene { display: block; aspect-ratio: auto; padding-top: 20px }
+  .copy { margin-left: 7% }
+  .copy h1 { font-size: min(10.4vw,58px) }
+  .copy p { font-size: 17px; width: 210px; line-height: 1.2; margin: 8px 0 12px }
+  .copy .button { font-size: 17px; padding: 9px 24px }
+  .art { position: relative; width: min(94%,480px); margin: 4px auto 0 }
+  .aisles { padding: 16px 0 }
+  .circles { gap: 10px; padding-top: 10px }
+  .circles a { font-size: 12px; line-height: 1.25; flex: 0 0 21% }
+  .round { width: 100%; margin-bottom: 7px }
+  .tracker { font-size: 13px; gap: 8px; padding: 10px 6px }
+  .dots span { width: 24px; line-height: 20px; font-size: 12px }
+  .deals { margin-top: 12px }
+  .row a { font-size: 14px }
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 8px }
+  .card { padding: 10px; border-radius: 14px }
+  .card .picture img { height: 128px; margin: 12px 0 }
+  .quick { top: 3px; right: 3px; border: none; background: #fffffff2 }
+  .quick svg { width: 19px }
+  h3 { font-size: 14px; min-height: 5.3em; overflow-wrap: anywhere }
+  .card .price { font-size: 22px }
+  .card .deal { display: block; padding: 6px 8px; font-size: 12px }
+  .card .deal strong { display: block; font-size: 20px }
+  .card .difference,.card .note { font-size: 12px; min-height: 45px; margin: 7px 0 }
+  .card .win { padding: 6px }
+  .card .retailer { font-size: 13px; position: relative; padding-bottom: 21px }
+  .card small { position: absolute; left: 0; font-size: 11px; bottom: 5px }
+  .listing .row,.detail,.about,.contents { display: block }
+  .filters { gap: 6px }
+  .filters button,select { padding: 7px 12px; font-size: 13px }
+  .tools { margin: 14px 0 }
+  .crumbs { padding: 2px 0 }
+  .studio { height: 265px }
+  .studio img { height: 220px }
+  .description h1 { font-size: 28px }
+  .description .deal { font-size: 15px }
+  .description .difference,.description .retailer { font-size: 16px }
+  .about p { font-size: 16px }
+  aside { padding: 16px; margin-top: 20px }
+  .line,.drawer .line { grid-template-columns: 60px 1fr auto; gap: 9px; font-size: 14px; padding: 12px 0 }
+  .drawer { padding: 18px 14px }
+  .line img { height: 70px }
+  .popup { padding: 16px; max-width: 95vw }
+  .popup .studio { height: 145px }
+  .popup img { height: 125px }
+  .popup .description { padding: 10px 0 0 }
+  .popup h2 { font-size: 22px; margin: 5px 0 }
+  .popup .price { font-size: 26px; line-height: 32px }
+  .popup .deal,.popup .retailer,.popup .difference { padding-block: 6px; margin: 5px 0 }
+  .popup .button { margin: 0 }
+  footer .wrap { justify-content: flex-start }
+  footer .logo { width: fit-content }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { transition: none !important; animation: none !important; transform: none !important }
+}
+
+.stepper { display: flex; width: fit-content }
+.more { display: none }
+.menu a { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line) }
+.menu h2 { margin: 8px 0 16px }
+@media (max-width: 760px) {
+  nav { gap: 6px }
+  nav a:nth-of-type(n+3) { display: none }
+  .more { display: block; font-size: 13px; font-weight: 680 }
+  .circles a { flex-basis: calc((100% - 30px) / 4); scroll-snap-align: start }
+  .circles { scroll-snap-type: x mandatory }
+  .card .difference { display: flex; align-items: center }
+}
+
+/* Claude version additions */
+.basket-note { color: var(--ink); font-size: 16px; line-height: 1.45; margin: 4px 0 8px }
+footer .legal { flex-basis: 100%; font-size: 12px }
