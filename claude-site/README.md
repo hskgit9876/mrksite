@@ -17,6 +17,7 @@ Live preview (no sign-in needed): https://hskgit9876.github.io/mrksite/claude-si
 | Search | [search.html](search.html) | [Phone](screenshots/search-390.webp) | [Desktop](screenshots/search-1440.webp) |
 | How we compare | [how-we-compare.html](how-we-compare.html) | [Phone](screenshots/how-we-compare-390.webp) | [Desktop](screenshots/how-we-compare-1440.webp) |
 | Quick view | [quick-view.html](quick-view.html) | [Phone](screenshots/quick-view-390.webp) | [Desktop](screenshots/quick-view-1440.webp) |
+| Background options (mockups) | [options/backgrounds.html](options/backgrounds.html) | | |
 | Art examples | [art-examples.html](art-examples.html) | | [Desktop](screenshots/art-examples-1440.webp) |
 
 ## Changes from Concept A
