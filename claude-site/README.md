@@ -21,6 +21,11 @@ Live preview (no sign-in needed): https://hskgit9876.github.io/mrksite/claude-si
 
 ## Changes from Concept A
 
+**Dec 17, 2026, ~3pm: savings vs each store (Matt)**
+- Savings now name each store: "You save $0.05 vs Walmart / and $0.54 vs Amazon", for buy 1 and inside the yellow 3+ box. Same price at both: "vs Amazon and Walmart".
+- No "lowest" tags. The rows sit under "The Big Guys, same pack".
+- A price shows a saving only when it's below every Big Guys price shown. Otherwise there's no line (no "Walmart is lower" on cards).
+
 **Dec 17, 2026, afternoon: clearer prices (from Matt's customer walk-through)**
 - Every price now carries its own saving: "Buy 1 $9.95 · You save $0.05" and "In a 3+ item order $8.96 each · You save $1.04". No more working out which price a saving belongs to.
 - The Big Guys rows sit under "Savings vs the lowest Big Guys price, same pack", cheapest first, with a "lowest" tag on the store the savings are figured from. Amazon stays listed with its own price.
