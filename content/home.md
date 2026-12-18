@@ -4,8 +4,9 @@
 
 ## Hero
 - Headline (GPT's, kept): "Big brands. Smaller bills."
-- **Required line (lawyer):** "Nearly every item on the site is priced below the Big Guys, either on its own or in any order of 3 or more items. Each product page tells you which."
-  The hero needs room for this sentence on phone and desktop. It can replace "Compare prices with the Big Guys." or sit under it.
+- **Required qualifier line, small light text (lawyer):** "Most items cost less than at the Big Guys, on their own or in a 3+ order. Each product page shows which."
+  This is a shortened version of the line Matt's lawyer approved on Dec 3 ("Nearly every item on the site is priced below the Big Guys, either on its own or in any order of 3 or more items. Each product page tells you which."); the short version needs his OK before it goes live.
+  Two placements to mock up: under the "Shop deals" button (option 1), or just below the hero in the tracker strip / above "Shop by aisle" (option 2).
 - Button: "Shop deals"
 
 ## Announcement bar

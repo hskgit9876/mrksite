@@ -11,7 +11,10 @@ Before you start, read:
 Home · aisle page · product page (cheaper on its own) · product page (cheaper only in 3+) · cart drawer · cart page · search results · How we compare · quick view.
 
 Adjust in those:
-- **Home hero:** make room for the lawyer's line (see `content/home.md`). It can replace "Compare prices with the Big Guys." or sit under it.
+- **Home hero:** keep it clean. Matt wants to see the lawyer's line done two ways, both in **small, light text** (not large):
+  - **Option 1** (`index.html`): one short line under the "Shop deals" button, inside the hero.
+  - **Option 2** (`index-option2.html`): the hero exactly as now; the line sits just below the hero, in the 3-item tracker strip or as a thin line above "Shop by aisle".
+  Wording for both: see `content/home.md` (Hero).
 - **Price blocks:** use the current savings pattern from `claude-site/` (each price has its own saving, named per store; no "lowest" tags). See `claude-site/screenshots/product-390.webp`.
 - **How we compare:** use the wording in `content/how-we-compare.md` word for word (it was reviewed by Matt's lawyer). Design around it.
 - **Cart page and cart drawer:** add a green **Check out** button, an empty-cart state, and a remove option for each line.

@@ -32,7 +32,7 @@ Read this before every change. It applies to GPT (design, `concept-a/`) and Clau
 - Call Amazon and Walmart "the Big Guys" in headlines and general copy. Name the store only next to its price.
 - Never claim every item always beats the Big Guys.
 - Price checks run throughout the day. Never say "every morning", "daily" or "before you wake up". Comparisons show the date **and time**.
-- The home hero must carry the lawyer's line: "Nearly every item on the site is priced below the Big Guys, either on its own or in any order of 3 or more items. Each product page tells you which."
+- The home page must carry the qualifier line in or right under the hero, in small light text (wording in `content/home.md`). Never drop it without the lawyer's OK.
 - The footer must carry the trademark line: "Amazon and Walmart are trademarks of their respective owners. The Markdown is not affiliated with or endorsed by either of them."
 - Never mention Haskel Trading.
 - Never say "opened items accepted" or anything like it.
