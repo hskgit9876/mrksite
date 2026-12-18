@@ -165,10 +165,9 @@ function browse() {
         `<button data-filter="${i}" aria-pressed="${!i}">${name}</button>`).join('')}</div>
       <select aria-label="Sort products"><option>Featured</option><option>Price low to high</option>
       <option>Price high to low</option><option>Biggest savings</option></select></div>
-    <p id="total" aria-live="polite"></p><div class="grid"></div><button id="load" class="button green">Load more</button></section>`;
-  let filter = 0, limit = params.has('more') ? 16 : 8;
-  $('#load').onclick=()=>{limit+=8;render()};
-  function render() {
+    <p id="total" aria-live="polite"></p><div class="grid"></div></section>`;
+  let filter = 0, limit = Infinity; // Matt, Dec 18: every product shows, no Load more
+    function render() {
     const shown = items.filter(item => {
       const rival = best(item)?.price;
       return [true,item.price < rival,item.price >= rival && trio(item) < rival,item.price < 1500][filter];
@@ -179,13 +178,12 @@ function browse() {
     if (sort) shown.sort(sort);
     $('#total').textContent = shown.length + (shown.length===1 ? ' item' : ' items');
     $('.grid').innerHTML = shown.slice(0,limit).map(card).join('') || emptyResults(search && !items.length);
-    $('#load').hidden = shown.length<=limit;
   }
   $('select').onchange = render;
   document.querySelectorAll('[data-filter]').forEach(button => button.onclick = () => {
     $('[aria-pressed=true]').setAttribute('aria-pressed','false');
     button.setAttribute('aria-pressed','true');
-    filter = Number(button.dataset.filter); limit=8;
+    filter = Number(button.dataset.filter);
     render();
   });
   render();
@@ -260,7 +258,7 @@ $('#emailForm').onsubmit = event=>{
   event.currentTarget.outerHTML = `<p role="status" ${draft}>Thanks for signing up.</p>`;
 };
 function home(){
-  const inside = page !== 'index-option2';
+  const inside = page === 'index-option1'; // Matt, Dec 18: option 2 (qualifier below the hero) is the home page
   main.innerHTML = `<section class="banner"><div class="scene">
     <div class="copy"><h1>Big brands.<br><em>Smaller bills.</em></h1>
       <p>Compare prices with the Big Guys.</p>
@@ -521,7 +519,7 @@ else if(page==='contact')contact(state==='sent');
 else if(['checkout','order-status','orders','sign-in'].includes(page))hosted();
 else if(page==='404')main.innerHTML=`<div class="wrap empty"><h1 ${draft}>404 · Page not found</h1>
   <form action="search.html"><input name="q" type="search" placeholder="Find a product or brand" aria-label="Search"><button aria-label="Search">${icon('search')}</button></form></div>${tiles()}`;
-else if(['index','index-option2','quick-view','cart-drawer'].includes(page))home();
+else if(['index','index-option1','index-option2','quick-view','cart-drawer'].includes(page))home();
 sync();
 if(page==='cart-drawer'){
   try{localStorage.setItem(storageKey,JSON.stringify(cart))}catch{}

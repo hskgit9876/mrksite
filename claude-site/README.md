@@ -26,6 +26,7 @@ GPT designs in [concept-a](../concept-a/); this folder is the working version wi
 | [contact](https://hskgit9876.github.io/mrksite/claude-site/contact.html) | [390 px](screenshots/contact-390.webp) | [1440 px](screenshots/contact-1440.webp) |
 | [faq](https://hskgit9876.github.io/mrksite/claude-site/faq.html) | [390 px](screenshots/faq-390.webp) | [1440 px](screenshots/faq-1440.webp) |
 | [how we compare](https://hskgit9876.github.io/mrksite/claude-site/how-we-compare.html) | [390 px](screenshots/how-we-compare-390.webp) | [1440 px](screenshots/how-we-compare-1440.webp) |
+| [index option1 (qualifier inside the hero)](https://hskgit9876.github.io/mrksite/claude-site/index-option1.html) | [390 px](screenshots/index-option1-390.webp) | [1440 px](screenshots/index-option1-1440.webp) |
 | [index option2](https://hskgit9876.github.io/mrksite/claude-site/index-option2.html) | [390 px](screenshots/index-option2-390.webp) | [1440 px](screenshots/index-option2-1440.webp) |
 | [index](https://hskgit9876.github.io/mrksite/claude-site/index.html) | [390 px](screenshots/index-390.webp) | [1440 px](screenshots/index-1440.webp) |
 | [legal notice](https://hskgit9876.github.io/mrksite/claude-site/legal-notice.html) | [390 px](screenshots/legal-notice-390.webp) | [1440 px](screenshots/legal-notice-1440.webp) |
@@ -62,7 +63,6 @@ GPT designs in [concept-a](../concept-a/); this folder is the working version wi
 | [pack double](https://hskgit9876.github.io/mrksite/claude-site/product.html?id=114) | [390 px](screenshots/pack-double-390.webp) | [1440 px](screenshots/pack-double-1440.webp) |
 | [gallery contents](https://hskgit9876.github.io/mrksite/claude-site/product.html?slide=1) | [390 px](screenshots/gallery-contents-390.webp) | [1440 px](screenshots/gallery-contents-1440.webp) |
 | [gallery features](https://hskgit9876.github.io/mrksite/claude-site/product.html?slide=2) | [390 px](screenshots/gallery-features-390.webp) | [1440 px](screenshots/gallery-features-1440.webp) |
-| [shop more](https://hskgit9876.github.io/mrksite/claude-site/shop-all.html?more) | [390 px](screenshots/shop-more-390.webp) | [1440 px](screenshots/shop-more-1440.webp) |
 | [shop filter](https://hskgit9876.github.io/mrksite/claude-site/shop-all.html?filter=2) | [390 px](screenshots/shop-filter-390.webp) | [1440 px](screenshots/shop-filter-1440.webp) |
 | [cart two](https://hskgit9876.github.io/mrksite/claude-site/cart.html?two) | [390 px](screenshots/cart-two-390.webp) | [1440 px](screenshots/cart-two-1440.webp) |
 | [related next](https://hskgit9876.github.io/mrksite/claude-site/product.html?next) | [390 px](screenshots/related-next-390.webp) | [1440 px](screenshots/related-next-1440.webp) |
@@ -97,6 +97,7 @@ These are visual targets for native Shopify surfaces. Use the nearest available 
 - **Shipping and Returns search boxes** now suggest words for their own page ("Try: tracking, delivery, international" and "Try: refund, damaged, label").
 - **Placeholder copy finalized:** "Clear filters", "Thanks for signing up." and "Manage" kept as written. The policy pages say "Preview layout · The live page shows the store's current policy" instead of "Pending review".
 - **Kept from GPT as is:** both hero options (`index.html` qualifier inside the hero, `index-option2.html` below it), the savings wording, the hidden King C. Gillette trimmer, the How we compare text, the trademark line.
-- **Still needed before Shopify:** the lawyer's OK on the short hero qualifier, the hero choice (option 1 or 2), and the background choice (white for now).
+- **Dec 18, Matt:** option 2 is the home page (`index.html`; option 1 kept as `index-option1.html`). Aisle and collection pages show every product, no Load more button.
+- **Still needed before going live:** the lawyer's OK on the short hero qualifier; background choice (white for now).
 
 [Shared styles](store.css) · [Shared interactions](store.js) · [Claude changes](CHANGES.md) · [DM Sans license](OFL.txt)
