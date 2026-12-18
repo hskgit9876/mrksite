@@ -600,3 +600,7 @@ dialog .thumbs, dialog .progress, dialog .crumbs { display:none }
 .shopify-policy__title h1 { margin-bottom:24px }
 .shopify-policy__body p, .shopify-policy__body li { font-size:17px; line-height:1.65 }
 .shopify-policy__body h2, .shopify-policy__body h3 { margin:28px 0 10px }
+
+/* Shopify image_tag adds width/height attrs; keep aisle photos round */
+.round { overflow: hidden }
+.round img { height: auto; max-height: 76%; object-fit: contain }
