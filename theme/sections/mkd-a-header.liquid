@@ -22,6 +22,15 @@
   </nav>
 </header>
 
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    "url": {{ request.origin | json }}
+  }
+</script>
+
 {% schema %}
 {
   "name": "Header (Concept A)",
