@@ -1,55 +1,99 @@
-# The Markdown · Concept A
+# The Markdown · Concept A · Round 2
 
-Open [the storefront](index.html) with a static web server. No build or external dependencies are required. The storefront runs on sample cart data and never submits an order. This is a design prototype for Shopify, with no checkout.
+[Home with qualifier inside the hero](https://hskgit9876.github.io/mrksite/concept-a/) · [Home with qualifier below the hero](https://hskgit9876.github.io/mrksite/concept-a/index-option2.html) · [Shop all](https://hskgit9876.github.io/mrksite/concept-a/shop-all.html) · [Shopify branding](#shopify-branding)
 
-## Screen guide
+Design preview for December 18, 2026. Each row links to a working preview and two WebP captures. Dialog and banner examples use the visible viewport. Other captures show the whole page. A fresh browser session gives the same basket as the examples.
 
-| View | HTML | Phone · 390 px | Desktop · 1440 px |
-| --- | --- | --- | --- |
-| Home | [index.html](index.html) | [Phone](screenshots/index-390.webp) | [Desktop](screenshots/index-1440.webp) |
-| Collection | [collection.html](collection.html) | [Phone](screenshots/collection-390.webp) | [Desktop](screenshots/collection-1440.webp) |
-| Cheaper on its own | [product.html](product.html) | [Phone](screenshots/product-390.webp) | [Desktop](screenshots/product-1440.webp) |
-| Cheaper with three | [product-three.html](product-three.html) | [Phone](screenshots/product-three-390.webp) | [Desktop](screenshots/product-three-1440.webp) |
-| Cart drawer | [cart-drawer.html](cart-drawer.html) | [Phone](screenshots/cart-drawer-390.webp) | [Desktop](screenshots/cart-drawer-1440.webp) |
-| Cart | [cart.html](cart.html) | [Phone](screenshots/cart-390.webp) | [Desktop](screenshots/cart-1440.webp) |
-| Search | [search.html](search.html) | [Phone](screenshots/search-390.webp) | [Desktop](screenshots/search-1440.webp) |
-| How we compare | [how-we-compare.html](how-we-compare.html) | [Phone](screenshots/how-we-compare-390.webp) | [Desktop](screenshots/how-we-compare-1440.webp) |
-| Quick view | [quick-view.html](quick-view.html) | [Phone](screenshots/quick-view-390.webp) | [Desktop](screenshots/quick-view-1440.webp) |
+## Review guide
 
-The dedicated cart previews start with three items when opened with an empty basket. In the shopping flow the cart reflects the shopper’s selections, including an empty cart. To review the initial states again use a fresh browser profile. The search preview opens with “lip”. The eye icon opens a quick view. The round plus adds a product.
+- Use the eye for quick view, or the round plus to add an item. The menu, search suggestions and consent examples can be opened directly below.
+- The pack example switches between actual Gillette Single and 2-pack listings. Swipe the gallery on a phone or use its thumbnails. The sold-out state and item number and expiration examples are illustrative.
+- Cart and drawer examples open with three products when there is no saved cart. The shopping flow preserves an empty basket. Contact, subscription, accounts, payments, order status and privacy controls are simulations. They do not submit personal information or create orders.
+- All HTML files include the required noindex, nofollow tag. Remove the preview tag when porting the design to Shopify.
 
-## Design reference
+## Pages and states
 
-| Role | Value |
+| Live preview | Phone | Desktop |
+| --- | --- | --- |
+| [404](https://hskgit9876.github.io/mrksite/concept-a/404.html) | [390 px](screenshots/404-390.webp) | [1440 px](screenshots/404-1440.webp) |
+| [about](https://hskgit9876.github.io/mrksite/concept-a/about.html) | [390 px](screenshots/about-390.webp) | [1440 px](screenshots/about-1440.webp) |
+| [best prices](https://hskgit9876.github.io/mrksite/concept-a/best-prices.html) | [390 px](screenshots/best-prices-390.webp) | [1440 px](screenshots/best-prices-1440.webp) |
+| [cart drawer](https://hskgit9876.github.io/mrksite/concept-a/cart-drawer.html) | [390 px](screenshots/cart-drawer-390.webp) | [1440 px](screenshots/cart-drawer-1440.webp) |
+| [cart](https://hskgit9876.github.io/mrksite/concept-a/cart.html) | [390 px](screenshots/cart-390.webp) | [1440 px](screenshots/cart-1440.webp) |
+| [checkout](https://hskgit9876.github.io/mrksite/concept-a/checkout.html) | [390 px](screenshots/checkout-390.webp) | [1440 px](screenshots/checkout-1440.webp) |
+| [collection](https://hskgit9876.github.io/mrksite/concept-a/collection.html) | [390 px](screenshots/collection-390.webp) | [1440 px](screenshots/collection-1440.webp) |
+| [contact information](https://hskgit9876.github.io/mrksite/concept-a/contact-information.html) | [390 px](screenshots/contact-information-390.webp) | [1440 px](screenshots/contact-information-1440.webp) |
+| [contact](https://hskgit9876.github.io/mrksite/concept-a/contact.html) | [390 px](screenshots/contact-390.webp) | [1440 px](screenshots/contact-1440.webp) |
+| [faq](https://hskgit9876.github.io/mrksite/concept-a/faq.html) | [390 px](screenshots/faq-390.webp) | [1440 px](screenshots/faq-1440.webp) |
+| [how we compare](https://hskgit9876.github.io/mrksite/concept-a/how-we-compare.html) | [390 px](screenshots/how-we-compare-390.webp) | [1440 px](screenshots/how-we-compare-1440.webp) |
+| [index option2](https://hskgit9876.github.io/mrksite/concept-a/index-option2.html) | [390 px](screenshots/index-option2-390.webp) | [1440 px](screenshots/index-option2-1440.webp) |
+| [index](https://hskgit9876.github.io/mrksite/concept-a/index.html) | [390 px](screenshots/index-390.webp) | [1440 px](screenshots/index-1440.webp) |
+| [legal notice](https://hskgit9876.github.io/mrksite/concept-a/legal-notice.html) | [390 px](screenshots/legal-notice-390.webp) | [1440 px](screenshots/legal-notice-1440.webp) |
+| [order status](https://hskgit9876.github.io/mrksite/concept-a/order-status.html) | [390 px](screenshots/order-status-390.webp) | [1440 px](screenshots/order-status-1440.webp) |
+| [orders](https://hskgit9876.github.io/mrksite/concept-a/orders.html) | [390 px](screenshots/orders-390.webp) | [1440 px](screenshots/orders-1440.webp) |
+| [privacy policy](https://hskgit9876.github.io/mrksite/concept-a/privacy-policy.html) | [390 px](screenshots/privacy-policy-390.webp) | [1440 px](screenshots/privacy-policy-1440.webp) |
+| [product sold out](https://hskgit9876.github.io/mrksite/concept-a/product-sold-out.html) | [390 px](screenshots/product-sold-out-390.webp) | [1440 px](screenshots/product-sold-out-1440.webp) |
+| [product three](https://hskgit9876.github.io/mrksite/concept-a/product-three.html) | [390 px](screenshots/product-three-390.webp) | [1440 px](screenshots/product-three-1440.webp) |
+| [product](https://hskgit9876.github.io/mrksite/concept-a/product.html) | [390 px](screenshots/product-390.webp) | [1440 px](screenshots/product-1440.webp) |
+| [quick view](https://hskgit9876.github.io/mrksite/concept-a/quick-view.html) | [390 px](screenshots/quick-view-390.webp) | [1440 px](screenshots/quick-view-1440.webp) |
+| [refund policy](https://hskgit9876.github.io/mrksite/concept-a/refund-policy.html) | [390 px](screenshots/refund-policy-390.webp) | [1440 px](screenshots/refund-policy-1440.webp) |
+| [returns](https://hskgit9876.github.io/mrksite/concept-a/returns.html) | [390 px](screenshots/returns-390.webp) | [1440 px](screenshots/returns-1440.webp) |
+| [search](https://hskgit9876.github.io/mrksite/concept-a/search.html) | [390 px](screenshots/search-390.webp) | [1440 px](screenshots/search-1440.webp) |
+| [shipping policy](https://hskgit9876.github.io/mrksite/concept-a/shipping-policy.html) | [390 px](screenshots/shipping-policy-390.webp) | [1440 px](screenshots/shipping-policy-1440.webp) |
+| [shipping](https://hskgit9876.github.io/mrksite/concept-a/shipping.html) | [390 px](screenshots/shipping-390.webp) | [1440 px](screenshots/shipping-1440.webp) |
+| [shop all](https://hskgit9876.github.io/mrksite/concept-a/shop-all.html) | [390 px](screenshots/shop-all-390.webp) | [1440 px](screenshots/shop-all-1440.webp) |
+| [sign in](https://hskgit9876.github.io/mrksite/concept-a/sign-in.html) | [390 px](screenshots/sign-in-390.webp) | [1440 px](screenshots/sign-in-1440.webp) |
+| [terms of service](https://hskgit9876.github.io/mrksite/concept-a/terms-of-service.html) | [390 px](screenshots/terms-of-service-390.webp) | [1440 px](screenshots/terms-of-service-1440.webp) |
+| [your privacy choices](https://hskgit9876.github.io/mrksite/concept-a/your-privacy-choices.html) | [390 px](screenshots/your-privacy-choices-390.webp) | [1440 px](screenshots/your-privacy-choices-1440.webp) |
+| [suggestions](https://hskgit9876.github.io/mrksite/concept-a/index.html?state=suggest) | [390 px](screenshots/suggestions-390.webp) | [1440 px](screenshots/suggestions-1440.webp) |
+| [menu](https://hskgit9876.github.io/mrksite/concept-a/index.html?state=menu) | [390 px](screenshots/menu-390.webp) | [1440 px](screenshots/menu-1440.webp) |
+| [cookies](https://hskgit9876.github.io/mrksite/concept-a/index.html?state=cookies) | [390 px](screenshots/cookies-390.webp) | [1440 px](screenshots/cookies-1440.webp) |
+| [cookie settings](https://hskgit9876.github.io/mrksite/concept-a/index.html?state=manage) | [390 px](screenshots/cookie-settings-390.webp) | [1440 px](screenshots/cookie-settings-1440.webp) |
+| [search empty](https://hskgit9876.github.io/mrksite/concept-a/search.html?q=zzzz) | [390 px](screenshots/search-empty-390.webp) | [1440 px](screenshots/search-empty-1440.webp) |
+| [collection empty](https://hskgit9876.github.io/mrksite/concept-a/collection.html?aisle=6&filter=2) | [390 px](screenshots/collection-empty-390.webp) | [1440 px](screenshots/collection-empty-1440.webp) |
+| [cart empty](https://hskgit9876.github.io/mrksite/concept-a/cart.html?empty) | [390 px](screenshots/cart-empty-390.webp) | [1440 px](screenshots/cart-empty-1440.webp) |
+| [drawer empty](https://hskgit9876.github.io/mrksite/concept-a/cart-drawer.html?empty) | [390 px](screenshots/drawer-empty-390.webp) | [1440 px](screenshots/drawer-empty-1440.webp) |
+| [contact sent](https://hskgit9876.github.io/mrksite/concept-a/contact.html?state=sent) | [390 px](screenshots/contact-sent-390.webp) | [1440 px](screenshots/contact-sent-1440.webp) |
+| [faq search](https://hskgit9876.github.io/mrksite/concept-a/faq.html?filter=coupon&open) | [390 px](screenshots/faq-search-390.webp) | [1440 px](screenshots/faq-search-1440.webp) |
+| [faq open](https://hskgit9876.github.io/mrksite/concept-a/faq.html?open) | [390 px](screenshots/faq-open-390.webp) | [1440 px](screenshots/faq-open-1440.webp) |
+| [returns open](https://hskgit9876.github.io/mrksite/concept-a/returns.html?open) | [390 px](screenshots/returns-open-390.webp) | [1440 px](screenshots/returns-open-1440.webp) |
+| [shipping open](https://hskgit9876.github.io/mrksite/concept-a/shipping.html?open) | [390 px](screenshots/shipping-open-390.webp) | [1440 px](screenshots/shipping-open-1440.webp) |
+| [pack single](https://hskgit9876.github.io/mrksite/concept-a/product.html?id=14) | [390 px](screenshots/pack-single-390.webp) | [1440 px](screenshots/pack-single-1440.webp) |
+| [pack double](https://hskgit9876.github.io/mrksite/concept-a/product.html?id=114) | [390 px](screenshots/pack-double-390.webp) | [1440 px](screenshots/pack-double-1440.webp) |
+| [gallery contents](https://hskgit9876.github.io/mrksite/concept-a/product.html?slide=1) | [390 px](screenshots/gallery-contents-390.webp) | [1440 px](screenshots/gallery-contents-1440.webp) |
+| [gallery features](https://hskgit9876.github.io/mrksite/concept-a/product.html?slide=2) | [390 px](screenshots/gallery-features-390.webp) | [1440 px](screenshots/gallery-features-1440.webp) |
+| [shop more](https://hskgit9876.github.io/mrksite/concept-a/shop-all.html?more) | [390 px](screenshots/shop-more-390.webp) | [1440 px](screenshots/shop-more-1440.webp) |
+| [shop filter](https://hskgit9876.github.io/mrksite/concept-a/shop-all.html?filter=2) | [390 px](screenshots/shop-filter-390.webp) | [1440 px](screenshots/shop-filter-1440.webp) |
+| [cart two](https://hskgit9876.github.io/mrksite/concept-a/cart.html?two) | [390 px](screenshots/cart-two-390.webp) | [1440 px](screenshots/cart-two-1440.webp) |
+| [related next](https://hskgit9876.github.io/mrksite/concept-a/product.html?next) | [390 px](screenshots/related-next-390.webp) | [1440 px](screenshots/related-next-1440.webp) |
+| [signup](https://hskgit9876.github.io/mrksite/concept-a/index.html?signup) | [390 px](screenshots/signup-390.webp) | [1440 px](screenshots/signup-1440.webp) |
+
+## Design notes
+
+The white canvas and the original board artwork stay in place. The headline uses DM Sans 960 at 10.4vw on phones and 7.35vw on desktop. The qualifier uses 12–13 px at 410. Section titles are 26–37 px at 840. Prices use normal tracking and tabular figures at 630 for a single item and 710 for the yellow tier. Card padding ranges from 10–18 px. The main grid uses 10–22 px gaps with 14–18 px card corners. Interactive targets are at least 44 px high. Transitions are 160–180 ms and disabled with reduced motion.
+
+## Shopify branding
+
+| Setting | Design target |
 | --- | --- |
-| Page and card | #FFFFFF |
-| Body, yellow button text | #092D1D |
-| Primary buttons, tracker circles | #004326 |
-| Hero | #003F24 with #17603C shading |
-| Offer and action | #FFDC00 |
-| Savings and progress | #E3F7EC |
-| Product stage and summary | #F3FAF5 |
-| Secondary text | #486354 |
-| Rules and control outlines | #D3E0D8 and #809588 |
-| Keyboard outline | #1763A4 |
-| Health aisle | #F1DDFF |
-| Typeface | DM Sans variable, local WOFF2, weights 400–1000. See OFL.txt |
-| Wordmark | 25–40 px, 960 |
-| Hero | 10.4vw on phones up to 58 px, 7.35vw on desktop up to 106 px, 960 |
-| Shop deals | 17 px phone, up to 28 px desktop, 740, natural spacing |
-| Page and section titles | 32–46 px and 26–37 px, 840, tracking −0.022 em |
-| Product titles | Cards 14/17 px, 620. Detail 28–46 px, 840 |
-| Prices | Card 22/29 px, 630. Yellow offer 20/23 px, 710. Detail 36/28 px. Tabular lining figures with zero tracking |
-| Body and supporting type | 16 px body, 11–13 px time labels, 13–18 px navigation and comparison labels |
-| Corners | Savings 9 px, offer 10 px, tracker 14 px, cards 14/18 px, summary and popup 22 px, stage 24 px, pill buttons 40 px, circular controls 50% |
-| Layout | Centered content up to 1312 px, 92% phone and 91% desktop. Four columns above 1050 px, three on tablets and two through 760 px |
-| Spacing | 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 32, 36 and 60 px. Grid gaps 10 px phone and 12–22 px desktop. Card padding 10/14/18 px |
-| Interaction | Minimum 44 px buttons. 160 ms colour and 180 ms transform transitions. Reduced motion removes both |
+| Logo | The Markdown, DM Sans 960 with the yellow underline, top left. Use the wordmark alone at the standard header size. |
+| Canvas and form fields | White #FFFFFF |
+| Text and secondary text | #092D1D and #486354 |
+| Primary action | #004326 with #FFFFFF text |
+| Link, selection and keyboard focus | #004326 for links and control outlines, #1763A4 for focus |
+| Accent | #FFDC00 with #092D1D type for the brand accent, #E3F7EC for selected delivery and discounts |
+| Error | #A61B29 on white with a matching field outline |
+| Typography | DM Sans, system sans-serif fallback. Body 16 px, form labels 15 px, sections 22 px, screen titles 34 px. |
+| Corners | Fields and primary action 10 px, groups 12 px, summary 20 px |
+| Optional header image | Omit in checkout and accounts to keep the order summary and instructions prominent. |
 
-## Data and implementation
+These are visual targets for native Shopify surfaces. Use the nearest available branding controls. Checkout, customer accounts and order status stay with Shopify.
 
-- **catalog.js** contains 32 store listings with source URLs, pack descriptions, prices in cents and retailer check times in Eastern time. The December 17, 2026 snapshot was read from The Markdown product pages. Some checks predate the snapshot. These are store-reported checks, not an independent retailer feed. Oral-B Glide picks and Palmolive Ultra Oxy had no listed comparison.
-- **store.js** renders the shared header, product cards, dialogs, comparison logic, search, sorting, filters and local cart. Single-item savings use the lowest available comparison. The yellow estimate is 90% of the item price rounded to cents. Cart discount is 10% of the whole subtotal rounded once.
-- **store.css** contains the shared visual rules. The original Concept A board in images/board.png supplies the decorative hero and six aisle illustrations through CSS cropping. The actual offers use separate store product photos under images/. Product names, sizes and prices on cards are authoritative for the prototype.
-- **screenshots/** contains full-page WebP captures. Dialogs use the visible viewport at 390 × 844 and 1440 × 1080.
+## Data and copy handoff
+
+- [catalog.js](catalog.js) retains the existing 32 prices and checks. The 53 added listings and six additional pack options use the store's product data. Check times are Eastern. Original December 17 checks and newer December 18 checks remain labelled individually. These are store-reported snapshots.
+- Of 85 base listings, 84 pass the same display rule used by Claude. The King C. Gillette trimmer is excluded because even the 3+ price does not beat the comparison. Items with no matching check show no savings. Calculations use integer cents and the existing per-store savings and whole-cart rounding.
+- Source text comes from [content](../content/). The FAQ's opened-item answer conflicts with [RULES.md](../RULES.md). The preview retains the question and uses the exact condition answer from [Returns](../content/returns.md). Claude should reconcile that answer before production. The reviewed comparison text is preserved.
+- The short hero qualifier still needs the approval described in [home.md](../content/home.md) before production. New placeholder copy is marked with `data-copy="draft"`. The six long policy templates await their final text and dates.
+- [Shared styles](store.css) · [Shared interactions](store.js) · [Design changes](CHANGES.md) · [DM Sans license](OFL.txt)
 
