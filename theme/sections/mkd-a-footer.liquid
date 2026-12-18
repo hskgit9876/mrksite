@@ -1,0 +1,50 @@
+<footer><div class="wrap">
+  <div class="signup">
+    <div><h2>{{ section.settings.signup_heading | escape }}</h2><p>{{ section.settings.signup_text | escape }}</p></div>
+    {%- form 'customer', id: 'emailForm' -%}
+      {%- if form.posted_successfully? -%}
+        <p role="status">Thanks for signing up.</p>
+      {%- else -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <input required aria-label="Email" placeholder="Email" type="email" name="contact[email]" autocomplete="email">
+        <button class="button green" type="submit">Sign up</button>
+        {%- if form.errors -%}<p role="alert" class="note">{{ form.errors.messages['email'] | default: 'Please check your email address.' }}</p>{%- endif -%}
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+  <div class="footnav">
+    <div><a class="logo" href="{{ routes.root_url }}">{{ shop.name | escape }}</a>
+      {%- if shop.customer_accounts_enabled -%}
+        <div class="accounts"><a href="{{ routes.account_login_url }}">Sign in</a><a href="{{ routes.account_url }}">My orders</a></div>
+      {%- endif -%}
+    </div>
+    <div><h3>Shop</h3><a href="/collections/todays-prices">Today&rsquo;s best prices</a>
+      {%- for link in linklists[section.settings.shop_menu].links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
+    </div>
+    <div><h3>Help</h3>
+      <a href="/pages/faq">FAQ</a><a href="/pages/contact">Contact</a><a href="/pages/shipping">Shipping</a><a href="/pages/returns">Returns</a><a href="{{ routes.search_url }}">Search</a>
+    </div>
+    <div><h3>{{ shop.name | escape }}</h3>
+      <a href="/pages/about">About</a><a href="/pages/how-we-compare">How we compare</a>
+      {%- if shop.terms_of_service -%}<a href="{{ shop.terms_of_service.url }}">Terms of service</a>{%- endif -%}
+      {%- if shop.privacy_policy -%}<a href="{{ shop.privacy_policy.url }}">Privacy policy</a>{%- endif -%}
+    </div>
+  </div>
+  <small>{{ section.settings.trademark | escape }}</small>
+  <div class="policies"><small>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</small>
+    {%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{%- endfor -%}
+    <a href="/pages/data-sharing-opt-out">Your privacy choices</a>
+  </div>
+</div></footer>
+
+{% schema %}
+{
+  "name": "Footer (Concept A)",
+  "settings": [
+    { "type": "text", "id": "signup_heading", "label": "Sign-up heading", "default": "Stick around. We check all day." },
+    { "type": "text", "id": "signup_text", "label": "Sign-up text", "default": "New items and price drops, by email." },
+    { "type": "link_list", "id": "shop_menu", "label": "Shop column menu", "default": "main-menu" },
+    { "type": "textarea", "id": "trademark", "label": "Trademark line", "default": "Amazon and Walmart are trademarks of their respective owners. The Markdown is not affiliated with or endorsed by either of them." }
+  ]
+}
+{% endschema %}

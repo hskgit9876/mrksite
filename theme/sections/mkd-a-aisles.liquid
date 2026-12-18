@@ -1,0 +1,28 @@
+<section class="wrap aisles"><h2>{{ section.settings.heading | escape }}</h2>
+  <div class="circles">
+    {%- for block in section.blocks -%}
+      {%- assign c = block.settings.collection -%}
+      {%- assign p = block.settings.product -%}
+      {%- assign off = block.settings.offset | minus: 75 | times: 100.0 | divided_by: 1386 -%}
+      <a href="{{ c.url | default: '#' }}" {{ block.shopify_attributes }}><div class="round" style="--offset:{{ off }}%">
+        {%- if p != blank and p.featured_image -%}{{ p.featured_image | image_url: width: 300 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}
+      </div>{{ block.settings.label | default: c.title | escape }}</a>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Aisles (Concept A)",
+  "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by aisle" } ],
+  "blocks": [
+    { "type": "aisle", "name": "Aisle", "settings": [
+      { "type": "collection", "id": "collection", "label": "Aisle" },
+      { "type": "text", "id": "label", "label": "Label (optional)" },
+      { "type": "range", "id": "offset", "label": "Artwork position on the board", "min": 0, "max": 1100, "step": 1, "default": 149 },
+      { "type": "product", "id": "product", "label": "Product photo instead of artwork" }
+    ] }
+  ],
+  "presets": [{ "name": "Aisles (Concept A)" }]
+}
+{% endschema %}

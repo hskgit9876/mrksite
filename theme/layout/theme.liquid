@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- else -%}
+      <link rel="icon" type="image/svg+xml" href="{{ 'favicon-markdown.svg' | asset_url }}">
+    {%- endif -%}
+    {%- comment -%} Title, description, canonical and social tags: unchanged from the live theme. {%- endcomment -%}
+    {%- render 'meta-tags', product: product -%}
+    {%- liquid
+      assign board = images['concept-a-board.png']
+      assign board_url = board | image_url: width: 1536
+      assign font_url = 'dm-sans.woff2' | file_url
+    -%}
+    <link rel="preload" as="font" href="{{ font_url }}" type="font/woff2" crossorigin>
+    {%- if template.name == 'index' -%}<link rel="preload" as="image" href="{{ board_url }}" fetchpriority="high">{%- endif -%}
+    <style>
+      @font-face { font-family: "DM Sans"; src: url("{{ font_url }}") format("woff2"); font-weight: 400 1000; font-style: normal; font-display: swap; }
+      :root { --mkd-board: url("{{ board_url }}"); }
+    </style>
+    {{ 'markdown-a.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body data-template="{{ template.name }}">
+    <a class="skip" href="#MainContent">Skip to content</a>
+    {% section 'mkd-a-header' %}
+    <main id="MainContent" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+    {% section 'mkd-a-footer' %}
+    <dialog id="MkdDialog"></dialog>
+    <script src="{{ 'markdown-a.js' | asset_url }}" defer></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{%- comment -%} Aisle / collection page. Every in-stock product loads on one page (Matt, Dec 18: no Load more). {%- endcomment -%}
+{%- paginate collection.products by 250 -%}
+<section class="wrap listing" data-listing>
+  <div class="crumbs"><a href="{{ routes.root_url }}">Home</a> / {{ section.settings.crumb | escape }}</div>
+  <div class="row"><h1>{{ collection.title | escape }}</h1>{% render 'mkd-a-tracker' %}</div>
+  {%- if collection.description != blank -%}<div class="intro-text">{{ collection.description }}</div>{%- endif -%}
+  {% render 'mkd-a-tools' %}
+  <div class="grid" data-grid>
+    {%- for product in collection.products -%}
+      {%- if product.available -%}{% render 'mkd-a-card', product: product %}{%- endif -%}
+    {%- endfor -%}
+  </div>
+  <div class="empty" data-empty hidden><h2>No matching items</h2><button type="button" class="button green" data-action="reset">Clear filters</button></div>
+  {%- if paginate.pages > 1 -%}<nav class="pages" aria-label="More pages">{{ paginate | default_pagination }}</nav>{%- endif -%}
+</section>
+{%- endpaginate -%}
+
+{% schema %}
+{ "name": "Aisle grid (Concept A)", "settings": [ { "type": "text", "id": "crumb", "label": "Breadcrumb label", "default": "Shop by aisle" } ] }
+{% endschema %}

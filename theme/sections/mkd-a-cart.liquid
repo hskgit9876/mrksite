@@ -1,0 +1,36 @@
+<section class="wrap">
+  {%- if cart.item_count == 0 -%}
+    <div class="empty">{% render 'mkd-a-icon', name: 'bag' %}<h1>Your cart is empty.</h1><a class="button yellow" href="{{ routes.all_products_collection_url }}">Continue shopping</a></div>
+  {%- else -%}
+  <div class="basket"><h1>Your cart ({{ cart.item_count }})</h1>
+    {% render 'mkd-a-tracker' %}
+    <div class="contents"><div>
+      {%- for item in cart.items -%}
+        <div class="line">
+          {%- if item.image -%}{{ item.image | image_url: width: 200 | image_tag: alt: '', loading: 'lazy' }}{%- else -%}<span></span>{%- endif -%}
+          <div><a href="{{ item.url }}">{{ item.product.title | escape }}</a>
+            {%- unless item.product.has_only_default_variant -%}<small>{{ item.variant.title | escape }}</small>{%- endunless -%}
+            <div class="stepper">
+              <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity={{ item.quantity | minus: 1 }}" data-action="qty" data-line="{{ forloop.index }}" data-q="{{ item.quantity | minus: 1 }}" aria-label="Decrease quantity of {{ item.product.title | escape }}">−</a>
+              <span>{{ item.quantity }}</span>
+              <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity={{ item.quantity | plus: 1 }}" data-action="qty" data-line="{{ forloop.index }}" data-q="{{ item.quantity | plus: 1 }}" aria-label="Increase quantity of {{ item.product.title | escape }}">+</a>
+            </div>
+          </div>
+          <div class="remove"><strong>{{ item.original_line_price | money }}</strong><a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity=0" data-action="qty" data-line="{{ forloop.index }}" data-q="0">Remove<span class="visually-hidden"> {{ item.product.title | escape }}</span></a></div>
+        </div>
+      {%- endfor -%}
+    </div>
+    <aside><h2>Order summary</h2>
+      <p>Subtotal <span>{{ cart.original_total_price | money }}</span></p>
+      {%- if cart.total_discount > 0 -%}<p class="win">{{ section.settings.discount_label | escape }} <span>−{{ cart.total_discount | money }}</span></p>{%- endif -%}
+      <p>Shipping <span>Free</span></p>
+      <p class="total">Total before tax <span>{{ cart.total_price | money }}</span></p>
+      <form action="{{ routes.cart_url }}" method="post"><button type="submit" name="checkout" class="button green">Check out</button></form>
+      <a class="button yellow" href="{{ routes.all_products_collection_url }}">Continue shopping</a>
+    </aside></div></div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{ "name": "Cart (Concept A)", "settings": [ { "type": "text", "id": "discount_label", "label": "Discount line", "default": "3+ items · 10% off" } ] }
+{% endschema %}

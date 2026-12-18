@@ -1,0 +1,147 @@
+{%- comment -%}
+  Concept A price block for one variant.
+  part: 'pricing' (Buy 1 price + saving, 3+ box + saving), 'compare' (Big Guys rows), 'note' (3+ only line), 'data' (data attributes only).
+  Reads variant metafields custom.amazon_price / amazon_checked / amazon_checked_at and the Walmart ones.
+  A Big Guys price counts only when its own check date is no older than settings.mkd_stale_days (default 2).
+  Savings rules (RULES.md): a price shows "You save" only when it is below every Big Guys price shown,
+  named per store, smallest saving first; same price at both reads "vs Amazon and Walmart".
+{%- endcomment -%}
+{%- liquid
+  assign today_s = 'now' | date: '%Y-%m-%d' | date: '%s' | plus: 0
+  assign max_age = settings.mkd_stale_days | default: 2 | times: 86400
+
+  assign amz = 0
+  assign amz_date = variant.metafields.custom.amazon_checked.value
+  assign amz_fmt = '%b %-d'
+  assign amz_at = variant.metafields.custom.amazon_checked_at.value
+  if amz_at != blank
+    assign amz_date = amz_at
+    assign amz_fmt = '%b %-d · %-I:%M%P'
+  endif
+  assign amz_raw = variant.metafields.custom.amazon_price.value | times: 100 | round
+  if amz_raw > 0 and amz_date != blank
+    assign amz_s = amz_date | date: '%Y-%m-%d' | date: '%s' | plus: 0
+    assign amz_age = today_s | minus: amz_s
+    if amz_age <= max_age
+      assign amz = amz_raw
+    endif
+  endif
+
+  assign wmt = 0
+  assign wmt_date = variant.metafields.custom.walmart_checked.value
+  assign wmt_fmt = '%b %-d'
+  assign wmt_at = variant.metafields.custom.walmart_checked_at.value
+  if wmt_at != blank
+    assign wmt_date = wmt_at
+    assign wmt_fmt = '%b %-d · %-I:%M%P'
+  endif
+  assign wmt_raw = variant.metafields.custom.walmart_price.value | times: 100 | round
+  if wmt_raw > 0 and wmt_date != blank
+    assign wmt_s = wmt_date | date: '%Y-%m-%d' | date: '%s' | plus: 0
+    assign wmt_age = today_s | minus: wmt_s
+    if wmt_age <= max_age
+      assign wmt = wmt_raw
+    endif
+  endif
+
+  # Cheaper store first. s1/p1 is the cheapest; s2/p2 the other (0 when only one store is fresh).
+  assign s1 = ''
+  assign p1 = 0
+  assign s2 = ''
+  assign p2 = 0
+  if amz > 0 and wmt > 0
+    if wmt < amz
+      assign s1 = 'Walmart'
+      assign p1 = wmt
+      assign s2 = 'Amazon'
+      assign p2 = amz
+    else
+      assign s1 = 'Amazon'
+      assign p1 = amz
+      assign s2 = 'Walmart'
+      assign p2 = wmt
+    endif
+  elsif amz > 0
+    assign s1 = 'Amazon'
+    assign p1 = amz
+  elsif wmt > 0
+    assign s1 = 'Walmart'
+    assign p1 = wmt
+  endif
+
+  assign price = variant.price
+  assign trio = price | times: 9 | divided_by: 10.0 | round
+  assign kind = 'none'
+  assign save = 0
+  if p1 > 0
+    if price < p1
+      assign kind = 'alone'
+      assign save = p1 | minus: price
+    elsif trio < p1
+      assign kind = 'three'
+    else
+      assign kind = 'lose'
+    endif
+  endif
+-%}
+{%- case part -%}
+  {%- when 'data' -%}
+    data-kind="{{ kind }}" data-price="{{ price }}" data-save="{{ save }}"
+  {%- when 'pricing' -%}
+    <div class="tier"><span class="tier-label">Buy 1</span><span class="price">{{ price | money }}</span></div>
+    {%- if p1 > price -%}
+      <div class="tier-save win">
+        {%- if p2 > 0 and p2 == p1 -%}
+          <span class="sv">You save {{ p1 | minus: price | money }} vs Amazon and Walmart</span>
+        {%- else -%}
+          <span class="sv">You save {{ p1 | minus: price | money }} vs {{ s1 }}</span>
+          {%- if p2 > 0 -%}<span class="sv">and {{ p2 | minus: price | money }} vs {{ s2 }}</span>{%- endif -%}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    <div class="deal"><span class="tier-label">In a 3+ item order</span>
+      <span class="deal-row"><strong>{{ trio | money }}</strong> <span>each</span></span>
+      {%- if p1 > trio -%}
+        <span class="deal-save">
+          {%- if p2 > 0 and p2 == p1 -%}
+            <span class="sv">You save {{ p1 | minus: trio | money }} vs Amazon and Walmart</span>
+          {%- else -%}
+            <span class="sv">You save {{ p1 | minus: trio | money }} vs {{ s1 }}</span>
+            {%- if p2 > 0 -%}<span class="sv">and {{ p2 | minus: trio | money }} vs {{ s2 }}</span>{%- endif -%}
+          {%- endif -%}
+        </span>
+      {%- endif -%}
+    </div>
+  {%- when 'compare' -%}
+    {%- if p1 > 0 -%}
+      <div class="vs-head">The Big Guys, same pack</div>
+      {%- for i in (1..2) -%}
+        {%- liquid
+          if i == 1
+            assign who = s1
+            assign wp = p1
+          else
+            assign who = s2
+            assign wp = p2
+          endif
+          if who == 'Amazon'
+            assign wd = amz_date
+            assign wf = amz_fmt
+          else
+            assign wd = wmt_date
+            assign wf = wmt_fmt
+          endif
+        -%}
+        {%- if wp > 0 -%}
+          <div class="retailer"><span>{{ who }}<small>checked <time datetime="{{ wd | date: '%Y-%m-%dT%H:%M' }}">{{ wd | date: wf }}</time></small></span><span><span class="visually-hidden">{{ who }} price </span>{{ wp | money }}</span></div>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- else -%}
+      <p class="note">No matching price available.</p>
+    {%- endif -%}
+  {%- when 'note' -%}
+    {%- if kind == 'three' -%}
+      {%- if p2 > 0 and p2 == p1 -%}{%- assign who = 'the Big Guys' -%}{%- else -%}{%- assign who = s1 -%}{%- endif -%}
+      <p class="note basket-note">On its own, this item isn't cheaper than {{ who }} today. Add 2 more items and it drops to {{ trio | money }}.</p>
+    {%- endif -%}
+{%- endcase -%}

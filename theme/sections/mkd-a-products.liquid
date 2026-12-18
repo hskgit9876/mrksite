@@ -1,0 +1,25 @@
+{%- if section.settings.show_tracker -%}<div class="wrap" id="deals">{% render 'mkd-a-tracker' %}</div>{%- endif -%}
+<section class="wrap deals"><div class="row">
+  <h2>{{ section.settings.heading | escape }}</h2>
+  {%- if section.settings.link != blank -%}<a href="{{ section.settings.link }}">{{ section.settings.link_label | escape }} <span aria-hidden="true">→</span></a>{%- endif -%}
+</div>
+  <div class="grid">
+    {%- for product in section.settings.products -%}
+      {%- if product.available -%}{% render 'mkd-a-card', product: product %}{%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product grid (Concept A)",
+  "settings": [
+    { "type": "checkbox", "id": "show_tracker", "label": "Show the 3-item tracker above", "default": true },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Top deals" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop all" },
+    { "type": "url", "id": "link", "label": "Link", "default": "/collections/all" },
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 16 }
+  ],
+  "presets": [{ "name": "Product grid (Concept A)" }]
+}
+{% endschema %}

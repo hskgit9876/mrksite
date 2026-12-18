@@ -1,0 +1,20 @@
+{%- comment -%} Concept A product card. Param: product. {%- endcomment -%}
+{%- assign v = product.selected_or_first_available_variant -%}
+<article class="card" data-card data-title="{{ product.title | escape }}" {% render 'mkd-a-pricing', variant: v, part: 'data' %}>
+  <a class="picture" href="{{ product.url }}">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 480 | image_tag: alt: product.title, loading: 'lazy', widths: '240, 360, 480', sizes: '(min-width: 1050px) 300px, 45vw' }}
+    {%- endif -%}
+  </a>
+  <button type="button" class="quick" data-action="quick" data-url="{{ product.url }}" aria-label="Quick view {{ product.title | escape }}">{% render 'mkd-a-icon', name: 'eye' %}</button>
+  <h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+  <div class="buy">
+    {% render 'mkd-a-pricing', variant: v, part: 'pricing' %}
+    {%- if v.available -%}
+      <button type="button" class="add" data-action="add" data-id="{{ v.id }}" aria-label="Add {{ product.title | escape }} to cart">{% render 'mkd-a-icon', name: 'plus' %}</button>
+    {%- else -%}
+      <button type="button" class="add" disabled aria-label="{{ product.title | escape }} is sold out">{% render 'mkd-a-icon', name: 'plus' %}</button>
+    {%- endif -%}
+  </div>
+  {% render 'mkd-a-pricing', variant: v, part: 'compare' %}
+</article>

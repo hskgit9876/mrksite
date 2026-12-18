@@ -1,0 +1,11 @@
+{%- comment -%} The Markdown line icons (Concept A). name: bag | search | eye | plus | close | account {%- endcomment -%}
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  {%- case name -%}
+    {%- when 'bag' -%}<path d="M4 7h16l1 15H3zM8 9V5a4 4 0 0 1 8 0v4"/>
+    {%- when 'search' -%}<circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/>
+    {%- when 'eye' -%}<path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>
+    {%- when 'plus' -%}<path d="M12 5v14M5 12h14"/>
+    {%- when 'close' -%}<path d="M5 5l14 14M19 5L5 19"/>
+    {%- when 'account' -%}<circle cx="12" cy="7" r="4"/><path d="M3 22a9 9 0 0 1 18 0Z"/>
+  {%- endcase -%}
+</svg>

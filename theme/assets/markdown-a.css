@@ -1,0 +1,602 @@
+/* The Markdown, Concept A (GPT design, Dec 18 2026), ported from mrksite/claude-site/store.css. Fonts and the board artwork are set in layout/theme.liquid. */
+:root {
+  --ink: #092d1d;
+  --green: #004326;
+  --mint: #e3f7ec;
+  --yellow: #ffdc00;
+  --line: #d3e0d8;
+  --muted: #486354;
+  --gap: clamp(12px, 1.4vw, 22px);
+}
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); font: 16px/1.4 "DM Sans", sans-serif }
+button, input, select { color: inherit; font: inherit }
+button, select, .button { min-height: 44px; cursor: pointer }
+button { background: transparent; border: 0; padding: 0 }
+button, .button, .round { transition: background-color .16s, transform .18s }
+button:hover, .button:hover { transform: translateY(-2px) }
+a { color: inherit; text-decoration: none }
+a:hover:not(.button,.logo) { text-decoration: underline; text-underline-offset: 4px }
+:focus-visible { outline: 3px solid #1763a4; outline-offset: 2px }
+img { display: block; width: 100%; object-fit: contain }
+svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
+h1,h2,h3,p { margin: 0 }
+h1,h2 { font-weight: 840; letter-spacing: -.022em; line-height: 1.12 }
+h1 { font-size: clamp(32px, 3.2vw, 46px) }
+h2 { font-size: clamp(26px, 2.55vw, 37px) }
+.wrap { width: min(91%, 1312px); margin-inline: auto }
+.row, .bar, nav, .button, .tracker, .retailer, .tools, footer .wrap {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--gap);
+}
+.button { justify-content: center; padding: 12px 25px; border-radius: 40px; font-weight: 700; font-size: 18px }
+.yellow, .promo { background: var(--yellow); color: var(--ink) }
+.green, .add { background: var(--green); color: white }
+header { border-bottom: 1px solid var(--line) }
+.promo { padding: 9px; text-align: center; font-weight: 760; font-size: 17px }
+.promo span { margin: 0 14px }
+.bar { padding-block: 16px; gap: 3vw }
+.logo { font-size: clamp(25px,2.8vw,40px); font-weight: 960; letter-spacing: -.045em; position: relative; line-height: 1.1; white-space: nowrap }
+.logo::after { content: ""; position: absolute; right: 0; bottom: -8px; width: 48%; height: 9px; border-radius: 100%; border-top: 7px solid var(--yellow); transform: rotate(-2deg); z-index: -1 }
+form { display: flex; align-items: center; flex: 1; border: 1px solid #809588; border-radius: 40px; padding: 0 15px 0 6px; max-width: 650px }
+form button,.bag,.quick,.add,.close,.stepper button { width: 44px; height: 44px; display: grid; place-items: center; flex: none }
+input { background: none; border: none; width: 100%; min-width: 0; height: 44px; font-size: 17px }
+input::placeholder { color: var(--muted) }
+.bag { position: relative }
+.bag svg { width: 30px; height: 30px }
+#count { position: absolute; right: -4px; top: 0; border-radius: 50%; background: var(--yellow); font-size: 13px; font-weight: 750; min-width: 21px; line-height: 21px }
+nav { border-top: 1px solid var(--line); white-space: nowrap; overflow-x: auto; scrollbar-width: none }
+nav a, .how, .method, .row a, footer a, .crumbs a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 670 }
+nav a { min-height: 51px; font-size: clamp(14px,1.2vw,17px) }
+/* Reuse the team's Concept A board as a sprite, keeping all headings as live text. */
+.banner { background: #003f24; color: white; overflow: hidden }
+.scene { max-width: 1440px; aspect-ratio: 1164/378; margin: auto; display: flex; align-items: center; position: relative; background: radial-gradient(ellipse at 32% 120%,#17603c,transparent 48%) }
+.art, .round { background-image: var(--mkd-board) }
+.art {
+  position: absolute; right: 0; bottom: 0; width: 53.265%; aspect-ratio: 620/378;
+  background-position: 60.0437% 25.8514%; background-size: 247.74194% auto;
+  clip-path: polygon(0 0,100% 0,100% 100%,0 100%,0 70%,18% 70%,15% 33%,5% 33%,5% 15%,0 15%);
+  mask-image: linear-gradient(90deg,transparent,black 5%,black 95%,transparent),
+    radial-gradient(ellipse 15% 18% at 15% 24%,black 44%,transparent 92%),
+    linear-gradient(80deg,transparent 20%,black 23%,black 94%,transparent 99%),
+    linear-gradient(0deg,black 14%,transparent 29%);
+  mask-composite: intersect,add,add;
+}
+.copy { z-index: 1; margin-left: 4.5% }
+.copy h1 { font-weight: 960; font-size: min(7.35vw,106px); letter-spacing: -.045em; line-height: .99 }
+em { color: var(--yellow); font-style: normal }
+.copy p { font-size: min(2.18vw,31px); font-weight: 610; margin: .36em 0 .75em }
+.copy .button { display: inline-flex; gap: 14px; font-size: min(1.95vw,28px); padding: .46em 1.65em; font-weight: 740 }
+.aisles { padding-block: 22px }
+.circles { display: flex; justify-content: space-between; gap: 12px; overflow: auto; scrollbar-width: none; padding-top: 14px }
+.circles a { flex: 1; text-align: center; font-size: clamp(14px,1.24vw,18px); font-weight: 710 }
+.round { width: min(11.5vw,165px); aspect-ratio: 1; border-radius: 50%; margin: 0 auto 10px; background-size: 1024% auto; background-position: var(--offset) 69.79% }
+.round:has(img) { background: #f1ddff; display: grid; place-items: center }
+.round img { width: 76%; aspect-ratio: 1; mix-blend-mode: multiply }
+.circles a:hover .round { transform: translateY(-3px) }
+.tracker, .dots { display: flex; align-items: center; justify-content: center }
+.tracker { padding: 12px 16px; border-radius: 14px; gap: 12px; font-size: 16px; font-weight: 690; background: var(--mint) }
+.dots { gap: 5px }
+.dots span { width: 27px; line-height: 23px; text-align: center; border-radius: 50%; border: 2px solid var(--green); font-size: 14px }
+.dots .filled { background: var(--green); color: white }
+.deals { margin-top: 24px }
+.grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--gap); margin-top: 16px }
+.card { border: 1px solid var(--line); border-radius: 18px; padding: 18px; position: relative; background: white }
+.picture img { height: 184px; margin: 8px 0 18px }
+.quick,.add,.close { border-radius: 50% }
+.quick,.close { position: absolute; right: 10px; top: 10px; background: white; border: 1px solid var(--line) }
+.quick:hover,.close:hover { background: var(--mint) }
+h3 { font-size: 17px; line-height: 1.32; font-weight: 620; min-height: 4em }
+.buy { position: relative; margin-top: 8px }
+.add { position: absolute; top: 0; right: 0 }
+.price,.deal strong,.retailer,.line strong,.total { font-variant-numeric: lining-nums tabular-nums; letter-spacing: 0 }
+.price { font-size: 29px; line-height: 44px; font-weight: 630 }
+.deal { display: flex; align-items: center; gap: 9px; padding: 9px 12px; margin-top: 10px; background: var(--yellow); border-radius: 10px; font-size: 14px; font-weight: 520 }
+.deal strong { font-size: 23px; font-weight: 710 }
+.difference,.note { margin: 11px 0; font-size: 14px; font-weight: 560; padding: 7px 0 }
+.win { background: var(--mint); border-radius: 9px; padding: 7px 10px }
+.retailer { border-top: 1px solid var(--line); padding: 10px 0 5px; align-items: start; font-size: 15px; font-weight: 550; gap: 4px }
+small,.note,.crumbs,#total { color: var(--muted) }
+small { display: block; font-size: 13px; font-weight: 450 }
+.crumbs { padding: 10px 0; font-size: 14px }
+.listing h1 { margin: 16px 0 }
+.tools { margin: 20px 0; flex-wrap: wrap }
+.filters { display: flex; gap: 8px; flex-wrap: wrap }
+.filters button, select { background: white; border: 1px solid #809588; border-radius: 30px; padding: 8px 16px; font-weight: 580 }
+.filters button[aria-pressed=true] { color: white; background: var(--green) }
+.detail,.about,.contents { display: grid; grid-template-columns: 1.1fr 1fr; gap: 6%; align-items: start }
+.studio { border-radius: 24px; background: #f3faf5; display: grid; place-items: center; height: clamp(480px,46vw,660px) }
+.studio img { width: 82%; height: 80%; max-height: 480px; mix-blend-mode: multiply }
+.description { padding: 12px 0 }
+.description > a:first-child { font-weight: 630; color: var(--muted) }
+.description h1,.description h2 { margin: 12px 0 18px }
+.description .price { font-size: 36px }
+.description .deal { font-size: 18px; padding: 12px 18px }
+.description strong { font-size: 28px }
+.description .difference,.description .retailer { font-size: 18px; padding-block: 12px }
+.description .button { width: 100%; margin: 10px 0 }
+.method { text-decoration: underline; text-underline-offset: 4px; font-size: 15px }
+.about { grid-template-columns: 1.6fr 1fr; margin: 16px auto; max-width: 1120px }
+.about p { line-height: 1.6; font-size: 18px; margin: 12px 0 22px }
+.about h2, aside h2 { font-size: 24px; margin-bottom: 12px }
+.about .button { display: inline-flex }
+aside { background: #f3faf5; border-radius: 22px; padding: 26px }
+.basket { margin-top: 32px }
+.basket .tracker { margin: 20px 0 }
+.contents { grid-template-columns: 1.45fr 1fr }
+.line { display: grid; grid-template-columns: 96px 1fr auto; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-weight: 610 }
+.line img { height: 94px }
+.stepper { display: inline-flex; align-items: center; border-radius: 30px; border: 1px solid var(--line); gap: 6px; margin-top: 8px }
+.stepper button { font-size: 21px }
+aside p { display: flex; justify-content: space-between; margin: 16px 0; gap: 8px }
+.total { border-top: 1px solid var(--line); padding-top: 16px; font-size: 20px; font-weight: 680 }
+aside .button { margin-top: 12px }
+body:has(dialog[open]) { overflow: hidden }
+dialog { color: inherit; border: 0; max-height: 95dvh; border-radius: 22px; padding: 36px; width: min(920px,95vw); overscroll-behavior: contain }
+dialog::backdrop { background: rgba(0,25,14,.54) }
+.popup .studio { height: 500px }
+.popup h2 { font-size: 28px }
+.popup .description { padding-top: 22px }
+.drawer { margin: 0 0 0 auto; width: min(520px,100%); max-width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; padding: 24px }
+.drawer .basket { margin: 0 }
+.drawer .contents { display: block }
+.drawer .line { grid-template-columns: 68px 1fr auto; font-size: 15px }
+.drawer aside { margin-top: 18px; padding: 18px }
+footer { margin-top: 60px; border-top: 1px solid var(--line); padding: 34px 0 }
+footer .wrap { flex-wrap: wrap }
+footer .logo { font-size: 24px }
+@media (max-width: 1050px) {
+  .grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .card { padding: 14px }
+  .how { font-size: 14px }
+  .contents,.about { gap: 24px }
+}
+@media (max-width: 760px) {
+  .wrap { width: 92% }
+  .promo { font-size: clamp(11px,3vw,14px); padding: 8px 2px }
+  .promo span { margin: 0 3px }
+  .bar { flex-wrap: wrap; gap: 4px; padding: 4px 0 9px }
+  .logo { font-size: 25px }
+  form { order: 3; flex: 0 0 100%; max-width: none }
+  input { font-size: 16px }
+  .how { display: none }
+  nav { gap: 22px }
+  nav a { min-height: 44px; font-size: 13px }
+  .scene { display: block; aspect-ratio: auto; padding-top: 20px }
+  .copy { margin-left: 7% }
+  .copy h1 { font-size: min(10.4vw,58px) }
+  .copy p { font-size: 17px; width: 210px; line-height: 1.2; margin: 8px 0 12px }
+  .copy .button { font-size: 17px; padding: 9px 24px }
+  .art { position: relative; width: min(94%,480px); margin: 4px auto 0 }
+  .aisles { padding: 16px 0 }
+  .circles { gap: 10px; padding-top: 10px }
+  .circles a { font-size: 12px; line-height: 1.25; flex: 0 0 21% }
+  .round { width: 100%; margin-bottom: 7px }
+  .tracker { font-size: 13px; gap: 8px; padding: 10px 6px }
+  .dots span { width: 24px; line-height: 20px; font-size: 12px }
+  .deals { margin-top: 12px }
+  .row a { font-size: 14px }
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 8px }
+  .card { padding: 10px; border-radius: 14px }
+  .card .picture img { height: 128px; margin: 12px 0 }
+  .quick { top: 3px; right: 3px; border: none; background: #fffffff2 }
+  .quick svg { width: 19px }
+  h3 { font-size: 14px; min-height: 5.3em; overflow-wrap: anywhere }
+  .card .price { font-size: 22px }
+  .card .deal { display: block; padding: 6px 8px; font-size: 12px }
+  .card .deal strong { display: block; font-size: 20px }
+  .card .difference,.card .note { font-size: 12px; min-height: 45px; margin: 7px 0 }
+  .card .win { padding: 6px }
+  .card .retailer { font-size: 13px; position: relative; padding-bottom: 21px }
+  .card small { position: absolute; left: 0; font-size: 11px; bottom: 5px }
+  .listing .row,.detail,.about,.contents { display: block }
+  .filters { gap: 6px }
+  .filters button,select { padding: 7px 12px; font-size: 13px }
+  .tools { margin: 14px 0 }
+  .crumbs { padding: 2px 0 }
+  .studio { height: 265px }
+  .studio img { height: 220px }
+  .description h1 { font-size: 28px }
+  .description .deal { font-size: 15px }
+  .description .difference,.description .retailer { font-size: 16px }
+  .about p { font-size: 16px }
+  aside { padding: 16px; margin-top: 20px }
+  .line,.drawer .line { grid-template-columns: 60px 1fr auto; gap: 9px; font-size: 14px; padding: 12px 0 }
+  .drawer { padding: 18px 14px }
+  .line img { height: 70px }
+  .popup { padding: 16px; max-width: 95vw }
+  .popup .studio { height: 145px }
+  .popup img { height: 125px }
+  .popup .description { padding: 10px 0 0 }
+  .popup h2 { font-size: 22px; margin: 5px 0 }
+  .popup .price { font-size: 26px; line-height: 32px }
+  .popup .deal,.popup .retailer,.popup .difference { padding-block: 6px; margin: 5px 0 }
+  .popup .button { margin: 0 }
+  footer .wrap { justify-content: flex-start }
+  footer .logo { width: fit-content }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { transition: none !important; animation: none !important; transform: none !important }
+}
+
+.stepper { display: flex; width: fit-content }
+.more { display: none }
+.menu a { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line) }
+.menu h2 { margin: 8px 0 16px }
+@media (max-width: 760px) {
+  nav { gap: 6px }
+  nav a:nth-of-type(n+3) { display: none }
+  .more { display: block; font-size: 13px; font-weight: 680 }
+  .circles a { flex-basis: calc((100% - 30px) / 4); scroll-snap-align: start }
+  .circles { scroll-snap-type: x mandatory }
+  .card .difference { display: flex; align-items: center }
+}
+
+
+.basket-note { color: var(--ink); font-size: 16px; line-height: 1.45; margin: 4px 0 8px }
+footer .legal { flex-basis: 100%; font-size: 12px }
+
+/* Dec 17 pm: each price shows its own saving; Big Guys rows say what the savings compare with. */
+.tier { display: flex; flex-direction: column; padding-right: 52px }
+.tier-label { font-size: 13px; font-weight: 650; color: var(--muted); line-height: 1.2 }
+.tier .price { line-height: 1.1; margin-top: 2px }
+.tier-save { margin-top: 8px; font-size: 14px; font-weight: 640; padding: 6px 10px; border-radius: 9px; background: #f3f6f4; width: fit-content }
+.tier-save.win { background: var(--mint) }
+.deal { display: block; padding: 10px 12px }
+.deal .tier-label { color: var(--ink); display: block }
+.deal-row { display: flex; align-items: baseline; gap: 6px }
+.deal-row span { font-size: 14px; font-weight: 560 }
+.deal-save { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 700; background: #fff7b3; border-radius: 7px; padding: 3px 8px }
+.vs-head { margin: 14px 0 2px; font-size: 13px; font-weight: 600; color: var(--muted) }
+.retailer .tag { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 20px; background: var(--mint); vertical-align: 2px }
+.description .tier-label { font-size: 15px }
+.description .tier-save { font-size: 16px }
+.description .deal { padding: 14px 18px }
+.description .deal-save { font-size: 16px }
+.description .vs-head { font-size: 15px; margin-top: 18px }
+@media (max-width: 760px) {
+  .tier { padding-right: 46px }
+  .card .tier-label { font-size: 11.5px }
+  .card .tier-save { font-size: 12px; padding: 5px 7px; margin-top: 6px }
+  .card .deal { display: block; padding: 7px 8px; font-size: 12px }
+  .card .deal .tier-label { font-size: 11.5px }
+  .card .deal-row strong { display: inline; font-size: 20px }
+  .card .deal-row span { font-size: 12px }
+  .card .deal-save { font-size: 12px; padding: 2px 6px; margin-top: 4px }
+  .card .vs-head { font-size: 11.5px; margin-top: 10px; line-height: 1.3 }
+  .card .retailer .tag { font-size: 10px; padding: 0 5px; margin-left: 4px }
+}
+
+.tier-save .sv, .deal-save .sv { display: block }
+
+/* Round 2. Shared navigation and price tiers */
+[hidden] { display:none !important }
+html { scroll-padding-top:16px }
+body { background:#fff }
+main { min-height:42vh }
+a { display:inline-flex; min-height:44px; align-items:center }
+p a,li a,.story a { text-decoration:underline; text-underline-offset:3px }
+.picture,.card h3 a { display:block }
+button:disabled { background:#526657; cursor:default }
+header .account,.hostedBar .bag { justify-content:center; width:44px }
+.bar { gap:clamp(8px,2vw,32px) }
+.bar form { position:relative; z-index:4 }
+#suggestions { position:absolute; top:calc(100% + 7px); inset-inline:0; border-radius:18px; box-shadow:0 12px 50px #00291426; padding:8px 16px; max-height:70vh; overflow:auto; background:white; border:1px solid var(--line) }
+#suggestions a { display:grid; grid-template-columns:48px 1fr auto; gap:12px; font-size:15px; padding:8px; border-bottom:1px solid var(--line) }
+#suggestions img { height:48px }
+#suggestions a:last-child { display:flex; justify-content:center; font-weight:700; border:0 }
+#suggestions a:hover,#suggestions a[aria-selected=true] { background:var(--mint) }
+.menu .mini { display:grid; grid-template-columns:1fr 1fr; gap:0 16px }
+.menu>a:first-of-type { font-weight:750 }
+.popup:has(.menu,.privacy) { max-width:min(95vw,510px) }
+.copy small,.below { font-size:13px; font-weight:410; line-height:1.4 }
+.copy small { color:#e2f1e8; margin-top:13px; max-width:min(41vw,510px) }
+.below { padding-top:12px }
+.card,.buy { display:flex; flex-direction:column }
+.card .deal { margin-top:auto }
+.card .buy { flex:1; min-height:215px }
+.card .tier-save { margin-bottom:10px }
+.card .tier { min-height:50px }
+.card .retailer:last-child:first-of-type { margin-bottom:0 }
+.card:has(.retailer):not(:has(.retailer+.retailer))::after { content:""; height:55px }
+.card .deal { min-height:112px }
+.card .tier-save,.deal-save { font-weight:570 }
+.deal-row strong { letter-spacing:0 }
+.button.ghost { border:1px solid var(--green); background:white }
+#load { margin:32px auto }
+.explainer { margin-top:60px }
+.explainer .grid>div { padding:22px; border-top:3px solid var(--green) }
+.explainer b { background:var(--yellow); display:grid; place-items:center; width:38px; height:38px; border-radius:50%; font-size:20px }
+.explainer h3,.footnav h3,.group h3 { min-height:0; font-weight:780; margin:12px 0; font-size:20px }
+.explainer p { line-height:1.55 }
+.empty { text-align:center; padding:52px 0; grid-column:1/-1 }
+.empty>.button,.empty form { display:flex; margin:24px auto; width:fit-content }
+.empty form { width:min(100%,510px) }
+.empty>svg { width:72px; height:72px; padding:16px; color:var(--green); background:var(--mint); border-radius:50%; margin-bottom:16px }
+.empty .aisles { text-align:left; margin-top:24px }
+.empty .circles { text-align:center }
+.remove { display:flex; flex-direction:column; align-items:end; gap:4px }
+.remove button { text-decoration:underline; font-size:14px; font-weight:500 }
+.drawer .basket>h2 { padding-right:48px }
+.drawer aside { margin-top:12px }
+.drawer aside p { margin:10px 0 }
+.drawer .line { padding-block:10px }
+.drawer .button { min-height:44px; padding:9px 16px; font-size:16px }
+/* Product exploration */
+.detail { grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:5% }
+.gallery { min-width:0; position:sticky; top:12px }
+.slides,.related { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none }
+.slides>div { flex:0 0 100%; height:clamp(430px,40vw,585px); scroll-snap-align:start; border-radius:22px; overflow:auto }
+.infoSlide { padding:8%; background:var(--mint); display:flex; flex-direction:column; justify-content:center; align-items:center; gap:16px; text-align:center; font-size:19px }
+.infoSlide:last-child { background:#fff6b2 }
+.infoSlide img { height:55%; mix-blend-mode:multiply }
+.infoSlide ul { text-align:left; line-height:1.6 }
+.thumbs,.packs,.arrows { display:flex; gap:10px }
+.thumbs { margin-top:12px }
+.thumbs button,.packs button { padding:8px 16px; border:1px solid #809588; border-radius:13px; font-weight:640 }
+.thumbs button { height:72px; min-width:76px }
+.thumbs img { width:52px; height:52px }
+.thumbs [aria-pressed=true],.packs [aria-pressed=true] { box-shadow:inset 0 0 0 1px var(--green); border-color:var(--green); background:var(--mint) }
+.packs,.description>small { margin:8px 0 16px }
+.description>small { font-size:15px }
+.trust { margin-block:36px; display:flex; justify-content:space-around; align-items:center; background:var(--mint); padding:14px; border-radius:18px; font-weight:660 }
+.trust a { text-decoration:underline; text-underline-offset:4px }
+.descriptionText { max-width:780px; margin:40px 0 54px }
+.descriptionText p { margin-top:14px; font-size:18px; line-height:1.6 }
+.related .card { flex:0 0 calc((100% - 3 * var(--gap))/4); scroll-snap-align:start }
+.arrows button { background:var(--green); color:white; width:44px; font-size:22px; border-radius:50% }
+.arrows button:hover { background:var(--yellow); color:var(--ink) }
+.popup .detail { align-items:center }
+.popup .studio { position:relative }
+.popup .description .deal { margin-top:10px }
+.popup .description .retailer { padding:6px 0 }
+/* Help and policy templates */
+.help,.contact,.reading,.history,.hosted,.login { padding-top:clamp(30px,4vw,72px) }
+.intro { max-width:820px; margin:auto; text-align:center }
+.intro p { color:var(--muted); margin:8px 0; line-height:1.55 }
+.lookup { display:flex; gap:8px; align-items:center; max-width:620px; margin:24px auto; padding:6px 22px; border:2px solid var(--green); border-radius:40px; background:white }
+.lookup span { font-size:30px }
+.topics,.reading,.contact { display:grid; margin:40px auto 0; grid-template-columns:28% minmax(0,1fr); gap:7%; align-items:start; max-width:1120px }
+.reading { margin-top:0; grid-template-columns:minmax(0,1fr) 30% }
+.jump { display:flex; flex-direction:column; gap:4px; position:sticky; top:24px; background:var(--mint); padding:16px; border-radius:20px }
+.jump a { padding:8px 14px; border-radius:12px; font-weight:630 }
+.jump a:hover,.jump a[aria-current] { background:white }
+.questions h2,.reading h2,.descriptionText h2 { font-size:clamp(23px,2.15vw,31px); margin-bottom:12px }
+.questions section { margin-bottom:44px }
+.questions details { border-bottom:1px solid var(--line); padding-bottom:4px }
+summary { display:flex; min-height:52px; padding:14px 0; font-size:18px; font-weight:620; align-items:center; justify-content:space-between; gap:16px; cursor:pointer; list-style:none }
+summary::-webkit-details-marker { display:none }
+summary::after { content:"+"; display:grid; place-items:center; flex:none; width:32px; height:32px; border-radius:50%; background:var(--mint); font-size:22px }
+details[open] summary::after { content:"−"; background:var(--yellow) }
+.questions p,.questions li,.reading p,.reading li,.story p { font-size:17px; line-height:1.65; margin:0 0 16px }
+.still,.confirm { padding:28px; border-radius:18px; background:var(--mint) }
+.still p:last-child { margin:0 }
+.still a { background:var(--yellow); font-weight:690; border-radius:28px; padding:10px 20px; text-decoration:none }
+.reading h1,.story h2 { margin-bottom:20px }
+.reading h2 { margin-top:32px }
+.reading em { color:var(--muted); font-size:14px }
+.reading article>p:first-of-type { font-size:20px }
+#example { position:sticky; top:16px }
+.aboutHero { background:#003f24; margin-top:32px; color:white; position:relative; border-radius:24px; overflow:hidden; padding:6% 49% 6% 5% }
+.aboutHero>div:first-child { position:relative; z-index:1 }
+.aboutHero p { margin-top:16px; color:var(--yellow); font-size:22px; font-weight:650 }
+.aboutHero .art { width:49% }
+.promises { display:flex; gap:18px; margin-block:20px }
+.promises>div { background:var(--mint); border-radius:16px; padding:24px; text-align:center; flex:1; display:flex; justify-content:center; align-items:center; gap:12px; font-weight:680; font-size:20px }
+.story { margin:60px auto 30px; max-width:760px }
+.center { text-align:center }
+.center a { display:inline-flex }
+/* Checkout and forms */
+.contact { grid-template-columns:34% 1fr; margin-top:0 }
+#contact,.login,.group,.history,.summary { display:block; border:1px solid var(--line); border-radius:20px; background:white; padding:clamp(18px,3vw,40px) }
+#contact label,.hosted label,.login label { display:block; font-size:15px; font-weight:600; margin-bottom:16px }
+#contact :is(input,textarea,select),.hosted input,.login input { display:block; width:100%; border:1px solid #809588; border-radius:10px; padding:10px 12px; font:400 16px "DM Sans",sans-serif; margin-top:6px; min-height:48px; color:var(--ink) }
+#contact textarea { resize:vertical }
+#contact .button,.login .button,.history .button { width:100% }
+.confirm .button { display:inline-flex; margin-top:18px }
+.hostedBar { display:flex; align-items:center; justify-content:space-between; padding:22px 0 }
+.hosted,.hostedBar { max-width:1050px }
+.hosted { display:grid; grid-template-columns:1fr 42%; gap:16px 6%; align-items:start }
+.hosted h1,.history h1,.login h1 { font-size:34px }
+.hosted h2,.summary h2 { font-size:22px; margin:20px 0 14px }
+.hosted .row a { text-decoration:underline }
+.hosted .button,.history .button,.login .button { border-radius:10px }
+.hosted .button { grid-column:1 }
+.summary { position:sticky; top:20px; padding:24px }
+.summary h2 { margin-top:0 }
+.summary p,.orderItem { display:flex; justify-content:space-between; align-items:center; margin:14px 0; gap:12px }
+.orderItem { display:grid; grid-template-columns:62px 1fr auto; font-size:15px }
+.orderItem div { position:relative; border:1px solid var(--line); border-radius:12px; padding:6px }
+.orderItem img { height:52px }
+.orderItem b { position:absolute; right:-5px; top:-7px; background:var(--green); color:white; border-radius:50%; width:21px; text-align:center }
+.pair,.timeline { display:flex; gap:12px; justify-content:space-between }
+.pair label { flex:1; min-width:0 }
+.group { padding:18px; border-radius:12px }
+.group h3 { font-size:17px }
+.selected { background:var(--mint); border-color:var(--green) }
+.sample { margin:8px 0 18px; font-size:14px }
+.history,.login { width:min(92%,680px); margin:50px auto }
+.login { max-width:470px; text-align:center }
+.login label { text-align:left }
+.history .summary { position:static; border:0; padding:16px 0 }
+.timeline { border-top:4px solid var(--yellow); margin-top:20px; padding-top:12px; font-size:14px }
+/* Consent and footer */
+#consent { position:fixed; bottom:18px; left:50%; translate:-50% 0; width:min(94%,960px); padding:24px; background:white; box-shadow:0 6px 40px #092d1d33; display:flex; align-items:center; gap:16px; z-index:8; border-radius:20px; border:1px solid var(--line) }
+#consent h2 { font-size:24px }
+#consent>div { flex:1 }
+.privacy label { display:flex; align-items:center; min-height:56px; gap:12px }
+.privacy input { width:22px; accent-color:var(--green) }
+footer { padding:30px 0 12px }
+footer .wrap { display:block }
+.signup { padding:28px 32px; border-radius:18px; background:var(--mint); display:flex; justify-content:space-between; align-items:center; gap:24px }
+.signup h2 { font-size:clamp(24px,2.15vw,32px) }
+.signup p { margin-top:6px }
+.signup form { flex:0 1 420px; background:white; padding:3px 3px 3px 16px }
+.signup button { width:auto; height:auto; font-size:16px; white-space:nowrap; padding:10px 20px }
+.footnav { display:grid; grid-template-columns:1.4fr 1fr .8fr 1fr; gap:24px; padding:30px 0 }
+.footnav>div { display:flex; flex-direction:column; align-items:start }
+.footnav a:not(.logo),.policies a { font-weight:510; font-size:15px }
+.accounts { display:flex; gap:18px; margin-top:12px }
+.policies { display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px; margin-top:14px; padding:10px 0; border-top:1px solid var(--line) }
+.policies a { font-size:13px }
+footer .logo:after { bottom:0 }
+
+@media (max-width:1050px) {
+ .related .card { flex-basis:calc((100% - 2 * var(--gap))/3) }
+ .footnav { grid-template-columns:repeat(2,1fr) }
+ .copy small { font-size:12px }
+ .description .tier-save,.description .deal-save { font-size:14px }
+}
+@media (max-width:760px) {
+ .bar { gap:4px }
+ .bar .account { margin-left:auto }
+ header .logo { font-size:clamp(20px,6.4vw,25px) }
+ .copy small { max-width:91%; margin-top:9px; font-size:12px }
+ .below { font-size:12px; padding-top:10px }
+ .copy .button { padding-block:10px }
+ #suggestions { padding:6px 8px }
+ #suggestions a { font-size:14px; gap:8px; grid-template-columns:42px 1fr auto }
+ .menu a { min-height:44px; font-size:15px }
+ .card .tier-save,.card .deal-save { font-size:12px; line-height:1.3; padding:5px }
+ .card .deal { min-height:134px }
+ .card .buy { min-height:255px }
+ .card .deal strong { font-size:21px }
+ .card .deal-row { gap:4px }
+ .card .vs-head { margin-top:9px }
+ .card h3 { min-height:5.3em }
+ .card .price { font-size:22px }
+ .card:has(.retailer):not(:has(.retailer+.retailer))::after { height:48px }
+ .explainer { margin-top:36px }
+ .explainer .grid { grid-template-columns:1fr }
+ .explainer .grid>div { padding:14px 4px; display:grid; grid-template-columns:42px 1fr; gap:5px 12px; border-width:1px }
+ .explainer h3 { font-size:18px; margin:6px 0 }
+ .explainer p { grid-column:2 }
+ .gallery { position:static }
+ .slides>div { height:260px; border-radius:16px }
+ .infoSlide { padding:16px; font-size:15px; gap:8px; justify-content:safe center }
+ .thumbs { gap:6px; margin:8px 0 }
+ .thumbs button { height:52px; padding:4px 12px; font-size:13px; min-width:48px }
+ .thumbs img { width:40px; height:40px }
+ .related .card { flex-basis:calc((100% - 10px)/2) }
+ .trust { display:grid; grid-template-columns:1fr 1.25fr; text-align:center; gap:8px; font-size:14px; margin:12px 0 }
+ .trust a { justify-content:center }
+ .descriptionText { margin:30px 0 }
+ .descriptionText p { font-size:16px }
+ .popup .studio { height:110px }
+ .popup .studio img { height:96px }
+ .popup .description { padding-top:4px }
+ .popup .description .deal { padding:8px 12px }
+ .popup .description .deal-save { display:block; width:fit-content; margin:2px 0 }
+ .popup .description .vs-head { margin-top:8px }
+ .popup .description .retailer { padding-block:3px }
+ .popup .description .method { display:flex }
+ .intro { text-align:left }
+ .intro p,.questions p,.questions li,.story p,.reading p,.reading li { font-size:16px }
+ .intro h1,.reading h1 { font-size:30px }
+ .lookup { padding:2px 14px; margin:16px 0 }
+ .topics,.reading,.contact,.hosted { display:block }
+ .topics { margin-top:18px }
+ .jump { position:static; flex-direction:row; flex-wrap:wrap; background:none; padding:0; gap:6px; margin:16px 0 28px }
+ .jump a { font-size:13px; padding:6px 10px; background:var(--mint); border-radius:12px }
+ .jump a[aria-current] { background:var(--yellow) }
+ .questions section { margin-bottom:32px }
+ summary { font-size:16px; padding-block:10px }
+ .still { padding:18px }
+ .reading article>p:first-of-type { font-size:17px }
+ #example { position:static }
+ #example .card { padding:18px }
+ #example h3,#example .card .deal,#example .card .buy { min-height:0 }
+ .aboutHero { margin-top:16px; padding:20px 0 0; border-radius:18px }
+ .aboutHero>div:first-child { padding-inline:20px }
+ .aboutHero h1 { font-size:30px }
+ .aboutHero p { font-size:17px }
+ .aboutHero .art { width:94%; margin-top:12px }
+ .promises { gap:6px; margin:10px 0 }
+ .promises>div { flex-direction:column; font-size:13px; padding:12px 4px; border-radius:12px }
+ .story { margin:32px 0 10px }
+ .story h2 { font-size:24px }
+ .contact { padding-top:22px }
+ #contact { margin-top:12px; padding:16px }
+ .hostedBar { padding-block:10px }
+ .summary { position:static; padding:16px; margin:20px 0 }
+ .orderItem { font-size:14px; grid-template-columns:46px 1fr auto }
+ .hosted .button { display:flex }
+ .timeline,.history .row { font-size:13px }
+ .signup { display:block; padding:18px }
+ .signup form { margin-top:16px }
+ .signup button { padding:9px 14px; font-size:14px }
+ .footnav { grid-template-columns:1.15fr 1fr; gap:12px }
+ .footnav>div:first-child { grid-column:1/-1 }
+ .footnav>div:nth-child(2) { grid-row:2/4 }
+ .footnav h3 { font-size:17px }
+ .footnav a:not(.logo) { font-size:14px }
+ .accounts { margin-top:0 }
+ .policies small { width:100% }
+ .policies { gap:0 12px }
+ #consent { flex-wrap:wrap; gap:8px; padding:16px }
+ #consent>div { flex-basis:100% }
+ #consent button { font-size:14px; padding:9px 14px; flex:1 }
+}
+
+.circles a { display:block }
+.bar .logo::after,.hostedBar .logo::after { bottom:0 }
+.card .price { line-height:1.15 }
+.card .tier-save { line-height:1.34 }
+.card .deal { height:auto }
+.card .retailer small { color:#384e42 }
+.cards h3,.card h3 { overflow-wrap:anywhere }
+.signup button { flex-shrink:0 }
+#example .deal { margin-top:10px }
+.policies small { color:var(--muted) }
+.questions a,.story a,.reading article a,.intro a { line-height:1.3 }
+.description a:first-child { min-height:44px }
+.account { flex:none }
+@media(max-width:760px){
+ .drawer .line { padding-block:6px }
+ .drawer .stepper { margin-top:2px }
+ .drawer .tracker { margin:12px 0 }
+ .drawer aside { padding:12px }
+ .drawer aside .button { margin-top:8px }
+ .popup .studio img { max-height:105px }
+ .popup .studio { height:110px }
+ .popup .description h2 { font-size:21px }
+ .card .deal { min-height:129px }
+ .card .buy { min-height:244px }
+ .card .tier-label { font-size:12px }
+ .questions p,.intro p,.story p,.reading p { line-height:1.55 }
+ .history .summary { padding-inline:0 }
+}
+
+.close { z-index:3 }
+@media(min-width:761px) {
+  .aboutHero { min-height:min(28vw,390px); display:flex; align-items:center }
+  .aboutHero .art { width:48% }
+}
+
+/* ---- Shopify theme additions (Claude, Dec 18) ---- */
+.skip { position:absolute; left:-9999px; top:8px; z-index:50; background:var(--yellow); padding:10px 16px; border-radius:20px; font-weight:700 }
+.skip:focus { left:12px }
+.visually-hidden { position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
+main:focus { outline:none }
+.shopify-section { display:contents }
+.quicklink { display:none }
+dialog .quicklink { display:inline-flex }
+dialog .thumbs, dialog .progress, dialog .crumbs { display:none }
+.add-form { margin:0 }
+.add-form .button { width:100% }
+.intro-text { color:var(--muted); max-width:760px; margin-bottom:12px }
+.rte h2, .rte h3 { margin:24px 0 10px }
+.rte ul, .rte ol { padding-left:22px }
+.rte p, .rte li { line-height:1.6 }
+.descriptionText .rte { margin-top:14px; font-size:18px }
+.pages { margin:28px 0; text-align:center }
+.pages span, .pages a { display:inline-flex; min-width:44px; min-height:44px; align-items:center; justify-content:center }
+.questions .mkd-faq-end h2, .still h2 { margin-top:0 }
+.questions .mkd-faq-end { padding:28px; border-radius:18px; background:var(--mint) }
+.questions .mkd-faq-btn { display:inline-block; background:var(--yellow); font-weight:690; border-radius:28px; padding:10px 20px; text-decoration:none }
+.questions .mkd-faq-intro { display:none }
+.questions details > div > p:last-child { margin-bottom:12px }
+/* Shopify's own policy pages (/policies/...) */
+.shopify-policy__container { width:min(91%,880px); margin:0 auto; padding:clamp(30px,4vw,72px) 0 }
+.shopify-policy__title h1 { margin-bottom:24px }
+.shopify-policy__body p, .shopify-policy__body li { font-size:17px; line-height:1.65 }
+.shopify-policy__body h2, .shopify-policy__body h3 { margin:28px 0 10px }

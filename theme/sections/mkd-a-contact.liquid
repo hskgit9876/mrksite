@@ -1,0 +1,28 @@
+<div class="wrap contact"><div><h1>{{ page.title | escape }}</h1><a class="method" href="/pages/faq">{{ section.settings.faq_line | escape }}</a></div>
+  {%- form 'contact', id: 'contact' -%}
+    {%- if form.posted_successfully? -%}
+      <section role="status" class="confirm"><h2>Message sent</h2><p>Thanks. A real person will get back to you.</p><a class="button yellow" href="{{ routes.root_url }}">Home</a></section>
+    {%- else -%}
+      {%- if form.errors -%}<p role="alert" class="note">{{ form.errors | default_errors }}</p>{%- endif -%}
+      <label>Name<input type="text" name="contact[name]" autocomplete="name" required value="{{ form.name }}"></label>
+      <label>Email<input type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}"></label>
+      <label>Phone (optional)<input type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}"></label>
+      <label>What's this about?<select name="contact[Topic]">
+        {%- assign topics = section.settings.topics | split: ',' -%}
+        {%- for t in topics -%}<option>{{ t | strip | escape }}</option>{%- endfor -%}
+      </select></label>
+      <label>Message<textarea name="contact[body]" rows="6" required>{{ form.body }}</textarea></label>
+      <button type="submit" class="button green">Send</button>
+    {%- endif -%}
+  {%- endform -%}
+</div>
+
+{% schema %}
+{
+  "name": "Contact (Concept A)",
+  "settings": [
+    { "type": "text", "id": "faq_line", "label": "FAQ line", "default": "Most answers are on our FAQ." },
+    { "type": "text", "id": "topics", "label": "Topics (comma separated)", "default": "Order question, Product question, Price question, Wholesale inquiry, Other" }
+  ]
+}
+{% endschema %}

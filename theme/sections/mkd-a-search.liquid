@@ -1,0 +1,27 @@
+{%- paginate search.results by 250 -%}
+<section class="wrap listing" data-listing>
+  <div class="crumbs"><a href="{{ routes.root_url }}">Home</a> / Search</div>
+  <div class="row"><h1>{% if search.terms != blank %}Results for “{{ search.terms | escape }}”{% else %}Search{% endif %}</h1>{% render 'mkd-a-tracker' %}</div>
+  {%- assign shown = 0 -%}
+  {%- capture cards -%}
+    {%- for item in search.results -%}
+      {%- if item.object_type == 'product' and item.available -%}{% render 'mkd-a-card', product: item %}{%- assign shown = shown | plus: 1 -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if shown > 0 -%}
+    {% render 'mkd-a-tools' %}
+    <div class="grid" data-grid>{{ cards }}</div>
+    <div class="empty" data-empty hidden><h2>No matching items</h2><button type="button" class="button green" data-action="reset">Clear filters</button></div>
+    {%- if paginate.pages > 1 -%}<nav class="pages" aria-label="More pages">{{ paginate | default_pagination }}</nav>{%- endif -%}
+  {%- else -%}
+    <div class="empty"><h2>{% if search.terms != blank %}No results found{% else %}What are you looking for?{% endif %}</h2>
+      <form action="{{ routes.search_url }}" method="get" role="search"><input name="q" type="search" value="{{ search.terms | escape }}" placeholder="Find a product or brand" aria-label="Search"><input type="hidden" name="type" value="product"><button aria-label="Search">{% render 'mkd-a-icon', name: 'search' %}</button></form>
+      {% render 'mkd-a-aisle-tiles', heading: 'Popular aisles' %}
+    </div>
+  {%- endif -%}
+</section>
+{%- endpaginate -%}
+
+{% schema %}
+{ "name": "Search results (Concept A)", "settings": [] }
+{% endschema %}

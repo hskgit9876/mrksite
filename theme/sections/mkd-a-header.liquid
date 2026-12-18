@@ -1,0 +1,38 @@
+<header>
+  <div class="promo">{{ section.settings.promo_1 | escape }} <span aria-hidden="true">•</span> {{ section.settings.promo_2 | escape }}</div>
+  <div class="wrap bar">
+    <a class="logo" href="{{ routes.root_url }}">{{ section.settings.logo_text | default: shop.name | escape }}</a>
+    <form autocomplete="off" action="{{ routes.search_url }}" method="get" role="search">
+      <button type="submit" aria-label="Search">{% render 'mkd-a-icon', name: 'search' %}</button>
+      <input type="search" name="q" value="{{ search.terms | escape }}" aria-label="{{ section.settings.search_label | escape }}" placeholder="{{ section.settings.search_label | escape }}" role="combobox" aria-controls="suggestions" aria-autocomplete="list" aria-expanded="false">
+      <input type="hidden" name="type" value="product">
+      <div id="suggestions" role="listbox" aria-label="Suggestions" hidden></div>
+    </form>
+    {%- if section.settings.how_link != blank -%}<a class="how" href="{{ section.settings.how_link }}">{{ section.settings.how_label | escape }}</a>{%- endif -%}
+    {%- if shop.customer_accounts_enabled -%}
+      <a class="account" aria-label="{% if customer %}My account{% else %}Sign in{% endif %}" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{% render 'mkd-a-icon', name: 'account' %}</a>
+    {%- endif -%}
+    <a class="bag" href="{{ routes.cart_url }}" data-action="bag" aria-label="Open cart">{% render 'mkd-a-icon', name: 'bag' %}<span id="count">{{ cart.item_count }}</span></a>
+  </div>
+  <nav class="wrap" aria-label="Aisles">
+    {%- for link in linklists[section.settings.menu].links -%}
+      <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+    {%- endfor -%}
+    <button type="button" class="more" data-action="aisles" aria-haspopup="dialog">More ↓</button>
+  </nav>
+</header>
+
+{% schema %}
+{
+  "name": "Header (Concept A)",
+  "settings": [
+    { "type": "text", "id": "promo_1", "label": "Announcement, first part", "default": "Free shipping on every order" },
+    { "type": "text", "id": "promo_2", "label": "Announcement, second part", "default": "Buy any 3 items, save 10%" },
+    { "type": "text", "id": "logo_text", "label": "Logo text", "default": "The Markdown" },
+    { "type": "text", "id": "search_label", "label": "Search box text", "default": "Find a product or brand" },
+    { "type": "text", "id": "how_label", "label": "Link label", "default": "How we compare" },
+    { "type": "url", "id": "how_link", "label": "Link", "default": "/pages/how-we-compare" },
+    { "type": "link_list", "id": "menu", "label": "Aisle menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

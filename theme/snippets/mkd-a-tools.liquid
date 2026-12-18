@@ -1,0 +1,9 @@
+{%- comment -%} Filter chips and sort for aisle and search grids. Filtering and sorting run in assets/markdown-a.js; every product is in the page. {%- endcomment -%}
+<div class="tools"><div class="filters" role="group" aria-label="Filter products">
+  <button type="button" data-filter="0" aria-pressed="true">All</button>
+  <button type="button" data-filter="1" aria-pressed="false">Cheaper on its own</button>
+  <button type="button" data-filter="2" aria-pressed="false">Cheaper only with 3+</button>
+  <button type="button" data-filter="3" aria-pressed="false">Under $15</button>
+</div>
+<select aria-label="Sort products" data-sort><option>Featured</option><option>Price low to high</option><option>Price high to low</option><option>Biggest savings</option></select></div>
+<p id="total" aria-live="polite"></p>

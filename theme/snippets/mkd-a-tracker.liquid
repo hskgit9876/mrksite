@@ -1,0 +1,19 @@
+{%- comment -%} "Buy any 3" tracker. assets/markdown-a.js repaints every .progress after cart changes. {%- endcomment -%}
+{%- liquid
+  assign n = cart.item_count
+  if n >= 3
+    assign msg = '10% off your whole cart'
+  elsif n == 0
+    assign msg = 'Buy any 3 items, save 10%'
+  else
+    assign left = 3 | minus: n
+    if left == 1
+      assign msg = 'Add 1 more item to save 10%'
+    else
+      assign msg = 'Add ' | append: left | append: ' more items to save 10%'
+    endif
+  endif
+-%}
+<div class="progress" aria-live="polite"><div class="tracker"><div class="dots" aria-hidden="true">
+  {%- for i in (1..3) -%}<span{% if n >= i %} class="filled"{% endif %}>{{ i }}</span>{%- endfor -%}
+</div><span>{{ msg }}</span></div></div>

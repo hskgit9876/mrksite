@@ -1,0 +1,139 @@
+{
+  "sections": {
+    "hero": {
+      "type": "mkd-a-hero",
+      "settings": {
+        "qualifier_position": "below"
+      }
+    },
+    "aisles": {
+      "type": "mkd-a-aisles",
+      "blocks": {
+        "aisle_1": {
+          "type": "aisle",
+          "settings": {
+            "collection": "skin-lip-care",
+            "offset": 149
+          }
+        },
+        "aisle_2": {
+          "type": "aisle",
+          "settings": {
+            "collection": "body-hair",
+            "offset": 330
+          }
+        },
+        "aisle_3": {
+          "type": "aisle",
+          "settings": {
+            "collection": "oral-care",
+            "offset": 511
+          }
+        },
+        "aisle_4": {
+          "type": "aisle",
+          "settings": {
+            "collection": "mens-grooming",
+            "offset": 692
+          }
+        },
+        "aisle_5": {
+          "type": "aisle",
+          "settings": {
+            "collection": "health",
+            "offset": 0,
+            "product": "flonase-sensimist-24hr-allergy-relief-72-sprays"
+          }
+        },
+        "aisle_6": {
+          "type": "aisle",
+          "settings": {
+            "collection": "home-office",
+            "offset": 873
+          }
+        },
+        "aisle_7": {
+          "type": "aisle",
+          "settings": {
+            "collection": "toys-games",
+            "offset": 1055
+          }
+        }
+      },
+      "block_order": [
+        "aisle_1",
+        "aisle_2",
+        "aisle_3",
+        "aisle_4",
+        "aisle_5",
+        "aisle_6",
+        "aisle_7"
+      ],
+      "settings": {
+        "heading": "Shop by aisle"
+      }
+    },
+    "deals": {
+      "type": "mkd-a-products",
+      "settings": {
+        "heading": "Top deals",
+        "products": [
+          "coppertone-sport-face-sunscreen-spf-60-2-5-oz",
+          "elf-power-grip-primer-duo",
+          "nivea-mango-lip-balm-0-17-oz-4-pack",
+          "swiffer-sweeper-dry-cloths-16-count",
+          "chapstick-candy-cane-lip-balm-12-count",
+          "suave-aluminum-free-deodorant-rose-petal-jasmine-2-6-oz-2-pack",
+          "pantene-moroccan-rose-manuka-honey-shampoo-38-2-fl-oz",
+          "lego-firework-celebrations-40689"
+        ]
+      }
+    },
+    "steps": {
+      "type": "mkd-a-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "We pull their prices.",
+            "text": "Straight from the Big Guys, for the exact same pack we sell."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "We beat them.",
+            "text": "Our price lands below the lowest Big Guys price we found, on its own or in a 3+ item order."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "We post the time.",
+            "text": "Every comparison shows the date and time we checked, so you know it's current."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "We tell you.",
+            "text": "If an item only wins in a 3+ order, its page says so. No comparison where we can't win, and no made-up \"was\" prices."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "aisles",
+    "deals",
+    "steps"
+  ]
+}

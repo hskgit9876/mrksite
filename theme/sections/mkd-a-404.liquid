@@ -1,0 +1,8 @@
+<div class="wrap empty"><h1>404 · Page not found</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search"><input name="q" type="search" placeholder="Find a product or brand" aria-label="Search"><input type="hidden" name="type" value="product"><button aria-label="Search">{% render 'mkd-a-icon', name: 'search' %}</button></form>
+</div>
+{% render 'mkd-a-aisle-tiles' %}
+
+{% schema %}
+{ "name": "404 (Concept A)", "settings": [] }
+{% endschema %}

@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "mkd-a-collection",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

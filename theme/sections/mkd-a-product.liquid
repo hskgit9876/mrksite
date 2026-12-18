@@ -1,0 +1,134 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign aisle = blank
+  for c in product.collections
+    if c.handle == 'mens-grooming' or c.handle == 'health' or c.handle == 'skin-lip-care' or c.handle == 'body-hair' or c.handle == 'oral-care' or c.handle == 'home-office' or c.handle == 'toys-games'
+      assign aisle = c
+      break
+    endif
+  endfor
+  assign best_by = product.metafields.custom.best_by.value
+  assign show_best_by = false
+  if best_by != blank
+    assign now_s = 'now' | date: '%s' | plus: 0
+    assign bb_s = best_by | date: '%s' | plus: 0
+    assign left_s = bb_s | minus: now_s
+    if left_s < 31536000
+      assign show_best_by = true
+    endif
+  endif
+  assign photos = product.media | where: 'media_type', 'image'
+-%}
+<script type="application/ld+json">{{ product | structured_data }}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+  {"@type":"ListItem","position":1,"name":"Home","item":{{ shop.url | append: routes.root_url | json }}}
+  {%- if aisle -%},{"@type":"ListItem","position":2,"name":{{ aisle.title | json }},"item":{{ shop.url | append: aisle.url | json }}}{%- endif -%}
+  ,{"@type":"ListItem","position":{% if aisle %}3{% else %}2{% endif %},"name":{{ product.title | json }},"item":{{ shop.url | append: product.url | json }}}
+]}
+</script>
+<section class="wrap" data-product>
+  <div class="crumbs"><a href="{{ routes.root_url }}">Home</a>{% if aisle %} / <a href="{{ aisle.url }}">{{ aisle.title | escape }}</a>{% endif %}</div>
+  <div class="detail">
+    <div class="gallery">
+      <div class="slides" tabindex="0" aria-label="Product photos">
+        {%- for media in photos -%}
+          {%- liquid
+            assign load = 'lazy'
+            if forloop.first
+              assign load = 'eager'
+            endif
+            assign alt = media.alt | default: product.title
+          -%}
+          <div class="studio" data-media-id="{{ media.id }}">{{ media.preview_image | image_url: width: 1000 | image_tag: alt: alt, widths: '400, 600, 800, 1000', sizes: '(min-width: 760px) 50vw, 92vw', loading: load }}</div>
+        {%- else -%}
+          <div class="studio"></div>
+        {%- endfor -%}
+      </div>
+      {%- if photos.size > 1 -%}
+        <div class="thumbs">
+          {%- for media in photos -%}
+            <button type="button" data-slide="{{ forloop.index0 }}" aria-label="Photo {{ forloop.index }} of {{ photos.size }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ media.preview_image | image_url: width: 120 | image_tag: alt: '', loading: 'lazy' }}</button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="description">
+      {%- if aisle -%}<a href="{{ aisle.url }}">{{ aisle.title | escape }}</a>{%- endif -%}
+      <h1>{{ product.title | escape }}</h1>
+      {%- capture item_no -%}{%- if current.sku != blank -%}Item # {{ current.sku | split: '-' | slice: 1 | first | default: current.sku }}{%- endif -%}{%- endcapture -%}
+      {%- if item_no != blank or show_best_by -%}<small data-itemno>{{ item_no }}{% if item_no != blank and show_best_by %} · {% endif %}{% if show_best_by %}Best by {{ best_by | date: '%b %Y' }}{% endif %}</small>{%- endif -%}
+      {%- unless product.has_only_default_variant -%}
+        <div class="packs" role="group" aria-label="{{ product.options.first | escape }}">
+          {%- for v in product.variants -%}
+            <button type="button" data-pack="{{ v.id }}" aria-pressed="{% if v.id == current.id %}true{% else %}false{% endif %}"{% unless v.available %} disabled{% endunless %}>{{ v.title | escape }}{% unless v.available %} · sold out{% endunless %}</button>
+          {%- endfor -%}
+        </div>
+      {%- endunless -%}
+      {%- for v in product.variants -%}
+        <div class="variant" data-variant="{{ v.id }}" data-available="{{ v.available }}" data-item="{% if v.sku != blank %}Item # {{ v.sku | split: '-' | slice: 1 | first | default: v.sku }}{% endif %}"{% if v.featured_media %} data-media-id="{{ v.featured_media.id }}"{% endif %}{% unless v.id == current.id %} hidden{% endunless %}>
+          {% render 'mkd-a-pricing', variant: v, part: 'pricing' %}
+          {% render 'mkd-a-pricing', variant: v, part: 'compare' %}
+          {% render 'mkd-a-pricing', variant: v, part: 'note' %}
+        </div>
+      {%- endfor -%}
+      <a class="method" href="{{ section.settings.how_link }}">{{ section.settings.how_label | escape }} <span aria-hidden="true">→</span></a>
+      {%- form 'product', product, class: 'add-form' -%}
+        <input type="hidden" name="id" value="{{ current.id }}">
+        <button type="submit" class="button green" data-add-button{% unless current.available %} disabled{% endunless %}>
+          {%- if current.available -%}Add to cart {% render 'mkd-a-icon', name: 'plus' %}{%- else -%}Sold out{%- endif -%}
+        </button>
+      {%- endform -%}
+      <a class="method quicklink" href="{{ product.url }}">View product details <span aria-hidden="true">→</span></a>
+      {% render 'mkd-a-tracker' %}
+    </div>
+  </div>
+  <div class="trust"><span>Free shipping</span><span>Ships from New York</span><a href="/pages/returns">30-day returns</a><a href="/pages/contact">Have a question? Ask us</a></div>
+  {%- if product.description != blank -%}
+    <article class="descriptionText"><h2>About this item</h2><div class="rte">{{ product.description }}</div></article>
+  {%- endif -%}
+  {%- liquid
+    assign picks = product.metafields.custom.shelf_picks.value
+    assign is_health = false
+    if aisle.handle == 'health'
+      assign is_health = true
+    endif
+    assign used = product.id | append: ','
+    assign shown = 0
+  -%}
+  {%- capture related -%}
+    {%- for p in picks -%}
+      {%- assign key = p.id | append: ',' -%}
+      {%- if p.available and shown < 8 -%}{%- unless used contains key -%}{% render 'mkd-a-card', product: p %}{%- assign used = used | append: key -%}{%- assign shown = shown | plus: 1 -%}{%- endunless -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if aisle -%}
+      {%- for p in aisle.products limit: 30 -%}
+        {%- assign key = p.id | append: ',' -%}
+        {%- if p.available and shown < 8 and p.vendor != 'Nicorette' -%}{%- unless used contains key or p.title contains 'Nicorette' -%}{% render 'mkd-a-card', product: p %}{%- assign used = used | append: key -%}{%- assign shown = shown | plus: 1 -%}{%- endunless -%}{%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {%- unless is_health -%}
+      {%- for p in collections['todays-prices'].products limit: 30 -%}
+        {%- assign key = p.id | append: ',' -%}
+        {%- assign p_health = false -%}
+        {%- for pc in p.collections -%}{%- if pc.handle == 'health' -%}{%- assign p_health = true -%}{%- endif -%}{%- endfor -%}
+        {%- if p.available and shown < 8 and p_health == false -%}{%- unless used contains key -%}{% render 'mkd-a-card', product: p %}{%- assign used = used | append: key -%}{%- assign shown = shown | plus: 1 -%}{%- endunless -%}{%- endif -%}
+      {%- endfor -%}
+    {%- endunless -%}
+  {%- endcapture -%}
+  {%- if shown > 0 -%}
+    <div class="row"><h2>{{ section.settings.more_heading | escape }}</h2><div class="arrows"><button type="button" aria-label="Previous products" data-shift="-1">←</button><button type="button" aria-label="Next products" data-shift="1">→</button></div></div>
+    <div class="grid related">{{ related }}</div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Product (Concept A)",
+  "settings": [
+    { "type": "text", "id": "how_label", "label": "Compare link label", "default": "How we compare" },
+    { "type": "url", "id": "how_link", "label": "Compare link", "default": "/pages/how-we-compare" },
+    { "type": "text", "id": "more_heading", "label": "Related heading", "default": "Add 2 more" }
+  ]
+}
+{% endschema %}

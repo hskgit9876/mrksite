@@ -1,0 +1,23 @@
+{%- comment -%}
+  Round aisle tiles (artwork from the Concept A board, Health uses a Flonase photo).
+  Used on About, 404, list of collections and empty search. The home page uses the editable "Concept A aisles" section.
+  Params: heading (optional).
+{%- endcomment -%}
+{%- liquid
+  assign handles = 'skin-lip-care,body-hair,oral-care,mens-grooming,health,home-office,toys-games' | split: ','
+  assign offsets = '149,330,511,692,0,873,1055' | split: ','
+  assign health_photo = all_products['flonase-sensimist-24hr-allergy-relief-72-sprays']
+-%}
+<section class="wrap aisles"><h2>{{ heading | default: 'Shop by aisle' }}</h2>
+  <div class="circles">
+    {%- for h in handles -%}
+      {%- assign c = collections[h] -%}
+      {%- if c != blank -%}
+        {%- assign off = offsets[forloop.index0] | plus: 0 | minus: 75 | times: 100.0 | divided_by: 1386 -%}
+        <a href="{{ c.url }}"><div class="round" style="--offset:{{ off }}%">
+          {%- if h == 'health' and health_photo.featured_image -%}{{ health_photo.featured_image | image_url: width: 300 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}
+        </div>{{ c.title | escape }}</a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>

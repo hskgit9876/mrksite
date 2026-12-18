@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "mkd-a-search",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
