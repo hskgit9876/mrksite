@@ -1,4 +1,4 @@
-{%- paginate search.results by 250 -%}
+{%- paginate search.results by 50 -%}
 <section class="wrap listing" data-listing>
   <div class="crumbs"><a href="{{ routes.root_url }}">Home</a> / Search</div>
   <div class="row"><h1>{% if search.terms != blank %}Results for “{{ search.terms | escape }}”{% else %}Search{% endif %}</h1>{% render 'mkd-a-tracker' %}</div>
